@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="es-PR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mambas Shack</title>
+<meta name="description" content="Mambas Shack — cheeseburgers y batidas en Trujillo Alto y Hato Rey, Puerto Rico. Menú completo con precios, horarios, teléfonos y cómo llegar.">
+<meta property="og:title" content="Mambas Shack · Cheeseburgers y batidas">
+<meta property="og:description" content="Cheeseburgers, batidas, chicken sandwich, papas y más. Menú, horario y cómo llegar.">
+<meta property="og:type" content="restaurant">
+<meta property="og:locale" content="es_PR">
+<meta name="theme-color" content="#DF1921">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Oswald:wght@500;600;700&family=Syncopate:wght@700&display=swap">
+<style>
+/* Layout: a two-color editorial poster for Mambas Shack. Cream ground; the menu and the footer are full red bands.
+   The brand device is the red bar with knocked-out letters, taken from the logo and the shop's window menu boards.
+   Only two colors exist on this page. Hierarchy comes from size, weight and case, never from a tint. */
+:root {
+  color-scheme: light;
+  --red: #DF1921;
+  --cream: #FDF9EE;
+  /* Mambas Red: the logo's #E93A41 deepened to #DF1921 so cream text on it passes AA (4.64:1) */
+  --f-mark: "Syncopate", "Arial Black", "Helvetica Neue", sans-serif;      /* the logo voice: wide geometric caps, crossbar-less A */
+  --f-head: "Oswald", "Arial Narrow", "Helvetica Neue", sans-serif;        /* the window menu boards: tall condensed caps */
+  --f-poster: "Oswald", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --f-body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --max: 1280px;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --line: 1.5px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scrollbar-color: var(--red) var(--cream); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--cream); color: var(--red);
+  font-family: var(--f-body); font-size: 1.0625rem; line-height: 1.5; font-stretch: 100%;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--cream); }
+::selection { background: var(--red); color: var(--cream); }
+.band ::selection { background: var(--cream); color: var(--red); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+input, textarea { caret-color: var(--red); }
+a { color: inherit; text-decoration-thickness: var(--line); text-underline-offset: .22em; }
+img { max-width: 100%; display: block; }
+svg { flex-shrink: 0; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.wrap { width: 100%; max-width: calc(var(--max) + 32px); margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.band { background: var(--red); color: var(--cream); }
+
+/* type roles */
+.mark { font-family: var(--f-mark); font-weight: 700; text-transform: uppercase; letter-spacing: .02em; line-height: 1; }
+.logo { display: inline-grid; justify-items: center; gap: .16em; text-decoration: none; }
+.logo .lb { display: block; padding: .2em .34em .14em; line-height: 1; color: var(--cream); background: linear-gradient(var(--red), var(--red)) no-repeat left center / 100% 100%; }
+.band .logo .lb { color: var(--red); background-image: linear-gradient(var(--cream), var(--cream)); }
+.poster { font-family: var(--f-poster); font-weight: 700; text-transform: uppercase; line-height: .86; letter-spacing: .005em; }
+.micro { font-family: var(--f-body); font-weight: 600; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; line-height: 1.35; }
+.section-title { margin: 0; font-family: var(--f-mark); font-weight: 700; text-transform: uppercase; letter-spacing: .02em; line-height: 1.62; font-size: clamp(1.4rem, 4.4vw, 3.1rem); text-wrap: balance; }
+.section-title .bar-t { color: var(--cream); padding: .12em .34em .06em; background: linear-gradient(var(--red), var(--red)) no-repeat left center / 100% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.band .section-title .bar-t { color: var(--red); background-image: linear-gradient(var(--cream), var(--cream)); }
+.section-sub { margin: 1rem 0 0; }
+
+/* an underline that paints in left to right */
+.ul { background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 1.5px; transition: background-size .35s var(--ease-out); }
+
+/* arrows and stars are drawn, one stroke family */
+.ico { width: 1em; height: 1em; display: inline-block; vertical-align: -.12em; }
+
+/* buttons: thin outlined pills, one filled */
+.pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .75rem 1.35rem;
+  border: var(--line) solid currentColor; border-radius: 999px; color: inherit; text-decoration: none; cursor: pointer;
+  --pf: var(--red); --pt: var(--cream);
+  background-color: transparent; background-image: linear-gradient(var(--pf), var(--pf)); background-repeat: no-repeat; background-position: left center; background-size: 0% 100%;
+  font-family: var(--f-body); font-weight: 700; font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; line-height: 1;
+  transition: background-size .32s var(--ease-out), color .2s var(--ease-out) .06s, transform .16s var(--ease-out);
+}
+.pill .ico { transition: translate .25s var(--ease-out); }
+.pill:active { transform: scale(.97); }
+.band .pill { --pf: var(--cream); --pt: var(--red); }
+.pill-solid { background-color: var(--red); color: var(--cream); border-color: var(--red); --pf: var(--cream); --pt: var(--red); }
+@media (hover: hover) and (pointer: fine) {
+  .pill:not([disabled]):hover { background-size: 100% 100%; color: var(--pt); }
+  .pill:hover .ico:has(use[href="#i-ne"]) { translate: 2px -2px; }
+}
+.pill-sm { min-height: 40px; padding: .55rem 1rem; }
+.pill[disabled] { cursor: not-allowed; background: var(--cream); color: var(--red); border-style: dashed; }
+
+/* ——— TOP BAR ——— */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 18px; }
+.logo-link { display: block; color: var(--red); line-height: 0; }
+.logo-svg { display: block; width: 100%; height: auto; aspect-ratio: 661 / 398; }
+.bar-mark { width: clamp(84px, 22vw, 112px); }
+.bar nav { display: none; gap: 1.75rem; }
+.bar nav a { text-decoration: none; }
+@media (hover: hover) { .bar nav a:hover { text-decoration: underline; } }
+@media (min-width: 760px) { .bar nav { display: flex; } }
+
+/* ——— HERO: floating food over swirl lines; on scroll the page slides up over it ——— */
+.hero { position: relative; z-index: 0; --p: 0; }
+.motion .hero { position: sticky; top: 0; }
+.hero.covered { visibility: hidden; }
+.hero-stage { position: relative; min-height: calc(100svh - var(--bar-h, 92px)); display: grid; place-items: center; overflow: clip;
+  padding-block: clamp(160px, 44vw, 200px) clamp(170px, 46vw, 240px); }
+.hero-center { position: relative; z-index: 3; display: grid; justify-items: center; gap: 22px; text-align: center;
+  scale: calc(1 - var(--p) * .07); opacity: calc(1 - var(--p) * 1.15); transform-origin: 50% 40%; }
+.hero h1 { margin: 0; font-size: clamp(3.2rem, 16vw, 11rem); }
+.hero h1 .ln { display: block; }
+.hero-intro { margin: 0; max-width: 40ch; font-size: 1.125rem; }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.hero-labels { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; }
+.hero-labels a { text-decoration: none; }
+@media (hover: hover) { .hero-labels a:hover { text-decoration: underline; } }
+
+/* swirl lines, the light tint of the red */
+.swirl { position: absolute; z-index: 0; width: min(600px, 120vw); height: auto; color: color-mix(in srgb, var(--red) 22%, var(--cream)); pointer-events: none; }
+.swirl path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.swirl-a { top: 0; left: 0; translate: -6% -14%; }
+.swirl-b { bottom: 0; right: 0; width: min(700px, 130vw); translate: 6% 30%; }
+
+/* the floating food */
+.fl { position: absolute; z-index: 2; margin: 0; pointer-events: none;
+  translate: calc(var(--p) * var(--dx)) calc(var(--p) * var(--dy)); rotate: calc(var(--p) * var(--dr)); }
+.fl img { display: block; width: 100%; height: auto; }
+.fl-a { --dx: -18vw; --dy: -10vh; --dr: -10deg; width: clamp(190px, 50vw, 420px); top: 6px; left: -4vw; }
+.fl-b { --dx: 18vw; --dy: 8vh; --dr: 10deg; width: clamp(190px, 50vw, 420px); bottom: 10px; right: -4vw; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+.motion .fl img { animation: float 6s ease-in-out infinite; }
+.motion .fl-b img { animation-delay: -3s; }
+.hero.covered .fl img { animation-play-state: paused; }
+
+.stamps { position: absolute; z-index: 4; top: 12px; right: 8px; width: calc(var(--s) * 1.86); height: calc(var(--s) * 1.3); --s: clamp(118px, 31vw, 156px); opacity: calc(1 - var(--p) * 1.15); }
+.hero .stamp { --s: inherit; width: var(--s); height: var(--s); padding: calc(var(--s) * .15); }
+@media (max-width: 899px) { .hero .stamp-detail { font-size: .56rem; letter-spacing: .03em; } .hero .stamp-word { font-size: 1.05rem; } }
+.hero .stamp:nth-child(1) { top: 0; left: 0; right: auto; transform: rotate(-10deg); }
+.hero .stamp:nth-child(2) { top: auto; bottom: 0; right: 0; transform: rotate(8deg); }
+@media (hover: hover) and (pointer: fine) { .hero .stamp:hover { transform: rotate(0deg) scale(1.04); z-index: 5; } }
+@media (min-width: 900px) {
+  .hero-stage { padding-block: clamp(40px, 7vh, 88px) clamp(48px, 8vh, 96px); }
+  .hero h1 { font-size: min(9.4vw, 10.5rem); }
+  .fl-a { width: clamp(240px, 26vw, 430px); top: 5%; left: 1.5vw; }
+  .fl-b { width: clamp(240px, 26vw, 430px); bottom: 5%; right: 1.5vw; }
+  .stamps { top: 7%; right: 4%; }
+}
+
+/* the rest of the page: an opaque sheet that rises over the hero */
+.curtain { position: relative; z-index: 2; background: var(--cream); }
+.motion .curtain { border-top: var(--line) solid var(--red); }
+
+/* photo slots: real photo when given, a two-color placeholder drawing until then */
+.slot { position: relative; margin: 0; }
+.slot img { width: 100%; height: auto; }
+.band .slot.has-photo { background: var(--cream); color: var(--red); border-radius: 24px; padding: 7% 7% 4%; }
+.band .slot.has-photo figcaption { margin-top: 10px; }
+.slot .ph { width: 100%; height: auto; display: block; }
+.slot figcaption { margin-top: 8px; text-align: center; }
+
+/* status stamp: a round red sticker */
+.stamp {
+  --s: clamp(124px, 32vw, 172px);
+  position: absolute; z-index: 4; width: var(--s); height: var(--s); border-radius: 50%; margin: 0; overflow: hidden;
+  top: -4%; right: 0; transform: rotate(-10deg);
+  display: grid; place-content: center; text-align: center; gap: 3px; padding: calc(var(--s) * .24);
+  background: var(--red); color: var(--cream); border: var(--line) solid var(--red);
+  transition: transform .5s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .stamp:hover { transform: rotate(4deg); } }
+.stamp svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stamp svg text { fill: currentColor; font-family: var(--f-body); font-weight: 700; font-size: 13.5px; letter-spacing: 2px; }
+.stamp-word { font-family: var(--f-head); font-weight: 900; letter-spacing: .01em; text-transform: uppercase; font-size: clamp(1.15rem, 3.6vw, 1.55rem); line-height: .95; }
+.stamp-detail { white-space: pre-line; text-wrap: balance; font-family: var(--f-body); font-weight: 600; font-size: clamp(.6rem, 1.6vw, .72rem); letter-spacing: .06em; text-transform: uppercase; line-height: 1.2; }
+.stamp[data-state="closed"] { background: var(--cream); color: var(--red); }
+
+/* ——— ANATOMY ——— */
+.anatomy { overflow-x: clip; padding-block: clamp(48px, 8vw, 120px) clamp(40px, 5vw, 64px); }
+.anatomy-head { text-align: center; display: grid; justify-items: center; }
+.anat-block + .anat-block { margin-top: clamp(72px, 11vw, 140px); }
+.anat {
+  position: relative; margin: clamp(28px, 5vw, 48px) auto 0; max-width: 1080px;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px 14px; align-items: start;
+}
+@media (max-width: 899px) { .anat .slot figcaption { display: none; } }
+.anat-note { margin: 22px 0 0; text-align: center; }
+@media (min-width: 900px) { .anat-note { display: none; } }
+.anat .slot figcaption { position: relative; z-index: 3; width: max-content; margin-inline: auto; padding: 2px 8px; background: var(--cream); }
+.anat-photo { position: relative; grid-column: 1 / -1; order: 50; width: 92%; justify-self: center; margin-block: 18px; }
+.anat-label { position: relative; z-index: 2; }
+.anat-label .micro { display: block; }
+.anat-label p { margin: .3rem 0 0; font-size: .875rem; line-height: 1.35; }
+.anat-arrows { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
+.anat-arrows path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.anat-arrows .under path { stroke: var(--cream); stroke-width: 6; }
+.anat-arrows .over path { stroke: var(--red); stroke-width: 1.75; }
+@media (min-width: 900px) {
+  .anat { display: block; aspect-ratio: 16 / 9; }
+  .anat-photo { position: absolute; left: 21%; top: 5%; width: 58%; margin: 0; }
+  .anat-label { position: absolute; width: 18%; grid-column: auto !important; }
+  .anat-label .micro { white-space: nowrap; }
+  .anat-label p { font-size: .95rem; }
+  .anat-label[data-side="left"] { text-align: right; transform: translate(-100%, -50%); }
+  .anat-label[data-side="right"] { transform: translate(0, -50%); }
+}
+/* the one authored moment: arrows draw in, labels follow (armed only when the figure starts off-screen) */
+.anat-arrows .shaft { stroke-dasharray: 1; }
+.anat.armed .anat-photo { opacity: 0; translate: 0 12px; scale: .98; }
+.anat.drawn .anat-photo { opacity: 1; translate: 0 0; scale: 1; transition: opacity .6s var(--ease-out), translate .8s var(--ease-out), scale .8s var(--ease-out); }
+.anat-label .micro { background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 1.5px; transition: background-size .35s var(--ease-out); cursor: default; }
+.anat-label.hot .micro { background-size: 100% 1.5px; }
+.anat.armed .anat-arrows .shaft { stroke-dashoffset: 1; }
+.anat.armed .anat-arrows .head { opacity: 0; }
+.anat.armed .anat-label { opacity: 0; translate: 0 6px; }
+.anat.drawn .anat-arrows .shaft { stroke-dashoffset: 0; transition: stroke-dashoffset .9s var(--ease-out) calc(var(--d, 0s) + .35s); }
+.anat.drawn .anat-arrows .head { opacity: 1; transition: opacity .2s calc(var(--d, 0s) + 1.1s); }
+.anat.drawn .anat-label { opacity: 1; translate: 0 0; transition: opacity .4s var(--ease-out) calc(var(--d, 0s) + .9s), translate .5s var(--ease-out) calc(var(--d, 0s) + .9s); }
+/* a hint of depth while scrolling through the figure: the burger drifts a few px, labels stay put */
+@supports (animation-timeline: view()) {
+  @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+    .anat-photo img { animation: anat-drift linear both; animation-timeline: view(); animation-range: cover; }
+  }
+}
+@keyframes anat-drift { from { transform: translateY(1.5%); } to { transform: translateY(-1.5%); } }
+
+/* ——— MENU (red band) ——— */
+.menu { padding-block: clamp(56px, 9vw, 128px); }
+.menu-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; }
+.dishes { list-style: none; margin: clamp(32px, 6vw, 72px) 0 0; padding: 0; display: grid; gap: clamp(48px, 8vw, 96px); }
+.dish { position: relative; display: grid; gap: 20px; padding-top: 20px; }
+.dish-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.dish h3 { margin: 0; min-width: 0; font-size: clamp(3.6rem, 17vw, 9rem); }
+.dish-text { display: grid; gap: 18px; align-content: start; }
+.dish-desc { margin: 0; max-width: 42ch; font-size: 1.125rem; text-transform: uppercase; letter-spacing: .03em; }
+.price { font-family: var(--f-head); font-weight: 900; letter-spacing: .01em; font-size: clamp(2.6rem, 9vw, 4.5rem); line-height: .9; white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; display: inline-flex; align-items: flex-start; }
+.price .cur { font-size: .5em; margin: .08em .04em 0 0; }
+.price sup { font-size: .42em; line-height: 1; margin: .1em 0 0 .04em; position: relative; top: 0; vertical-align: top; }
+.dish .slot { max-width: 620px; }
+@media (min-width: 900px) {
+  .dish { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); column-gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .dish .dish-text { display: grid; gap: 20px; align-content: start; }
+  .dish:nth-child(even) .slot { order: -1; }
+  .dish.no-photo { grid-template-columns: minmax(0, 1fr); }
+  .dish.no-photo .dish-text { max-width: 780px; }
+  .dish h3 { font-size: clamp(3.6rem, 8.6vw, 9rem); }
+}
+.sauces { position: relative; margin-top: clamp(56px, 8vw, 96px); padding-top: 20px; display: grid; gap: 16px; }
+.dish::before, .sauces::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--line); background: var(--cream); transform-origin: left center; }
+.sauces-line .sw { display: inline-block; }
+@media (hover: hover) { .sauces-line .sw:hover { background-size: 100% 2px; } }
+.sizes { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 640px; }
+.sizes li { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--cream); }
+.size-label { display: grid; gap: 3px; }
+.size-oz { white-space: nowrap; }
+.ladder .sizes { max-width: none; }
+.ladder .price { font-size: clamp(3rem, 10vw, 5.5rem); }
+@media (min-width: 900px) { .dish-ladder { align-items: end; } }
+.flavors { list-style: none; margin: 0; padding: 0; display: grid; gap: .1em; font-family: var(--f-head); font-weight: 600; text-transform: uppercase; letter-spacing: .01em; font-size: clamp(1.45rem, 4.4vw, 2.5rem); line-height: 1.12; }
+/* flavor board: ruled rows on phones, five columns across the whole width from tablet up */
+.flavors .fw { display: block; padding-top: 10px; border-top: 1px solid var(--cream); }
+.flavors .fw + .fw { margin-top: 6px; }
+@media (min-width: 700px) {
+  .dish-shake { grid-template-columns: minmax(0, 1fr); }
+  .dish-shake .dish-text { grid-column: 1; }
+  .flavors { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(14px, 2.2vw, 32px); font-size: clamp(1.7rem, 3.5vw, 3.4rem); line-height: 1; }
+  .flavors .fw { padding-top: 14px; }
+  .flavors .fw + .fw { margin-top: 0; }
+}
+/* sabor de la semana: a cream card, the one special on the red board */
+.weekly { display: grid; gap: 10px; margin-top: 8px; padding: clamp(20px, 3.2vw, 36px); background: var(--cream); color: var(--red); border-radius: 24px; }
+.weekly p, .weekly h4 { margin: 0; }
+.weekly-collab { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.weekly-logo { height: 2.1rem; width: auto; }
+.weekly-title { font-size: clamp(2.4rem, 9vw, 4.6rem); line-height: .9; }
+.weekly-text { max-width: 44ch; font-size: 1.125rem; text-transform: uppercase; letter-spacing: .03em; }
+@media (min-width: 900px) {
+  .weekly { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "title text collab"; column-gap: clamp(28px, 4vw, 64px); align-items: center; }
+  .weekly-title { grid-area: title; max-width: 10ch; }
+  .weekly-text { grid-area: text; }
+  .weekly-collab { grid-area: collab; flex-direction: column; align-items: flex-end; text-align: right; }
+  .weekly-logo { height: clamp(3rem, 5vw, 4.4rem); }
+}
+.syrup-logo { display: inline-block; height: 3.1em; width: auto; vertical-align: middle; margin: -.6em 0 -.5em .1em; }
+.flavors .sl { font-weight: 400; padding-inline: .16em; }
+.also-grid { display: grid; gap: 36px 44px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); margin-top: 8px; }
+.grp h4 { margin: 0; font-family: var(--f-head); font-weight: 700; text-transform: uppercase; letter-spacing: .01em; font-size: 1.6rem; line-height: 1.5; }
+.grp h4 span { color: var(--red); padding: .06em .3em .02em; background: linear-gradient(var(--cream), var(--cream)) no-repeat left center / 100% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.grp .grp-desc { margin: 6px 0 0; }
+.grp ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 9px; }
+.grp li { display: flex; align-items: baseline; gap: 8px; }
+.grp li .dots { flex: 1; min-width: 14px; border-bottom: 1px dotted var(--cream); translate: 0 -.25em; }
+.grp li > span:first-child { font-family: var(--f-head); font-weight: 600; text-transform: uppercase; letter-spacing: .02em; font-size: 1.15rem; line-height: 1.15; }
+.grp li .it-desc { display: block; margin-top: 2px; font-family: var(--f-body); font-weight: 600; font-size: .7rem; letter-spacing: .1em; line-height: 1.35; }
+.grp li .pr { font-family: var(--f-head); font-size: 1.15rem; }
+.grp li .pr { font-weight: 700; font-variant-numeric: tabular-nums; }
+.sauces-line { margin: 0; font-family: var(--f-head); font-weight: 800; letter-spacing: .01em; font-size: clamp(1.6rem, 5vw, 3.1rem); line-height: 1.12; text-wrap: balance; }
+.sauces-line .sl { font-weight: 400; padding-inline: .2em; }
+.menu-foot { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+/* ——— VISIT ——— */
+.visit { padding-block: clamp(56px, 9vw, 120px); }
+.visit-grid { display: grid; gap: clamp(32px, 5vw, 64px); margin-top: clamp(28px, 5vw, 48px); }
+@media (min-width: 900px) { .visit-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: start; } }
+.map { width: 100%; height: auto; display: block; border: var(--line) solid var(--red); border-radius: 24px; }
+.map-figure { margin: 0; }
+.map-figure figcaption { margin-top: 10px; }
+.addr { margin: 0; font-size: clamp(3rem, 12vw, 5.5rem); }
+@media (min-width: 900px) { .addr { font-size: clamp(2.6rem, 5.2vw, 5.5rem); } }
+.addr-sub { margin: .6rem 0 0; }
+.copy-btn { all: unset; cursor: pointer; display: inline-block; min-height: 24px; padding: .25rem 0; margin-left: .6rem; text-decoration: underline; text-decoration-thickness: var(--line); text-underline-offset: .22em; font-size: .9rem; }
+.copy-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.visit-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.hours { margin-top: 36px; }
+.hours h3 { margin: 0 0 12px; }
+.hours table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.hours th, .hours td { padding: .6rem .75rem; border-top: 1px solid var(--red); text-align: left; font-weight: 400; }
+.hours tr:last-child th, .hours tr:last-child td { border-bottom: 1px solid var(--red); }
+.hours th { font-family: var(--f-body); font-weight: 600; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; width: 42%; padding-left: 0; }
+.hours td { text-align: right; padding-right: 0; }
+.hours tr.today th, .hours tr.today td { background: linear-gradient(var(--red), var(--red)) no-repeat left center / 100% 100%; color: var(--cream); font-weight: 700; }
+.hours tr.today th { padding-left: .75rem; border-radius: 999px 0 0 999px; }
+.hours tr.today td { padding-right: .75rem; border-radius: 0 999px 999px 0; }
+
+/* two location panels */
+.locs { display: grid; gap: clamp(44px, 6vw, 72px); margin-top: clamp(28px, 5vw, 48px); }
+@media (min-width: 900px) { .locs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.loc { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.loc .section-title { font-size: clamp(1.05rem, 3.4vw, 1.8rem); }
+.loc .addr { font-size: clamp(2.3rem, 9vw, 3.8rem); }
+@media (min-width: 900px) { .loc .addr { font-size: clamp(2.2rem, 3.6vw, 3.8rem); } }
+.loc .addr-sub { margin: 0; }
+.loc .visit-actions { margin-top: 4px; }
+.delivery { display: grid; gap: 10px; }
+.delivery h4 { margin: 0; }
+.delivery-apps { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill-static { border-style: dashed; cursor: default; }
+.loc .hours { margin-top: 12px; }
+
+/* call chooser: one tap, pick a location */
+.call-wrap { position: relative; display: inline-block; }
+.call-menu { position: absolute; z-index: 25; left: auto; right: 0; top: calc(100% + 8px); min-width: min(290px, 86vw); display: grid; gap: 4px; padding: 8px; background: var(--cream); color: var(--red); border: var(--line) solid var(--red); border-radius: 18px; }
+.call-menu[hidden] { display: none; }
+.call-menu a { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 14px; border-radius: 12px; text-decoration: none; }
+.call-menu .cm-loc { font-family: var(--f-head); font-weight: 700; text-transform: uppercase; font-size: 1.2rem; letter-spacing: .01em; }
+.call-menu .cm-num { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 420px) { .call-menu a { flex-direction: column; align-items: flex-start; gap: 2px; } }
+.call-menu a:hover, .call-menu a:focus-visible { background: var(--red); color: var(--cream); outline: none; }
+.call-menu-fab { position: fixed; left: auto; top: auto; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+.foot .fa { display: block; }
+.foot .fa + .fa { margin-top: 6px; }
+.contact-list .ph-loc { margin-left: 8px; }
+
+/* ——— FOOTER (red band) ——— */
+.foot { padding-block: clamp(40px, 6vw, 72px) calc(clamp(28px, 4vw, 48px) + 76px); overflow: hidden; }
+.foot-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px 40px; padding-bottom: clamp(28px, 4vw, 44px); border-bottom: 1px solid var(--cream); }
+.foot-mark { margin: 0; width: 100%; color: var(--cream); line-height: 0; }
+.logo-h { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 163; overflow: visible; }
+.foot-grid { display: grid; gap: 28px; margin-top: clamp(28px, 5vw, 56px); }
+@media (min-width: 820px) { .foot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .foot { padding-bottom: clamp(28px, 4vw, 48px); } }
+.foot h2 { margin: 0 0 12px; }
+.contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.contact-list a, .contact-list .phone { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; }
+@media (hover: hover) { .contact-list a[href]:hover .ul { background-size: 100% 1.5px; } }
+.contact-list svg { width: 20px; height: 20px; }
+.foot-legal { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--cream); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+/* floating call button, phones only */
+.fab {
+  position: fixed; z-index: 20; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--cream); color: var(--red); border: 2px solid var(--red); text-decoration: none;
+  transition: transform .35s var(--ease-out), opacity .3s;
+}
+.fab svg { width: 28px; height: 28px; }
+.fab.hide { transform: translateY(140%); opacity: 0; pointer-events: none; }
+@media (min-width: 820px) { .fab { display: none; } }
+
+/* ——— MOTION: ink pressed onto paper. One curve, short rises, masks that open, lines that draw.
+   Hidden states exist only on elements the script armed because they started off-screen. ——— */
+.split .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .14em 0 .16em; margin: -.14em 0 -.16em; }
+.split .wi, .split .wc { display: inline-block; }
+.motion .split .wi { transition: translate .62s var(--ease-out) calc(var(--base, 0s) + var(--i, 0) * 60ms); }
+.motion .split .wc { transition: opacity .3s var(--ease-out) calc(var(--base, 0s) + var(--n, 0) * 60ms + 120ms), translate .45s var(--ease-out) calc(var(--base, 0s) + var(--n, 0) * 60ms + 120ms); }
+.motion .armed:not(.in) > .w > .wi, .motion .dish.armed:not(.in) h3 .wi { translate: 0 108%; }
+.motion .armed:not(.in) > .wc, .motion .dish.armed:not(.in) h3 .wc { opacity: 0; translate: 0 -6px; }
+
+.motion .section-title .bar-t { --base: .32s; transition: background-size .5s var(--ease-out); }
+.motion .bar-t.armed:not(.in) { background-size: 0% 100%; }
+.motion .rv-fade { transition: opacity .5s var(--ease-out) var(--dl, 0s), translate .6s var(--ease-out) var(--dl, 0s); }
+.motion .rv-fade.armed:not(.in) { opacity: 0; translate: 0 8px; }
+
+/* menu band: night falls (opens from a rounded, inset window) */
+.motion #menu { transition: clip-path 1.15s var(--ease-out); }
+.motion #menu.armed:not(.in) { clip-path: inset(0 max(16px, 3vw) round 48px); }
+
+/* dish rows: rule draws, name rises, price lands like a stamp, description, photo panel opens */
+.motion .dish::before, .motion .sauces::before { transition: scale .9s var(--ease-out); }
+.motion .dish.armed:not(.in)::before, .motion .sauces.armed:not(.in)::before { scale: 0 1; }
+.motion .dish h3 { --base: .2s; }
+.motion .dish .price, .motion .sauces .price { transition: opacity .35s var(--ease-out) .45s, scale .45s var(--ease-out) .45s; }
+.motion .dish.armed:not(.in) .price, .motion .sauces.armed:not(.in) .price { opacity: 0; scale: 1.04; }
+.motion .dish-desc { transition: opacity .5s var(--ease-out) .55s, translate .6s var(--ease-out) .55s; }
+.motion .dish.armed:not(.in) .dish-desc { opacity: 0; translate: 0 8px; }
+.motion .dish .slot { transition: clip-path 1s var(--ease-out) .3s; clip-path: inset(0 0 0 0 round 24px); }
+.motion .dish .slot img, .motion .dish .slot .ph { transition: scale 1.2s var(--ease-out) .3s; }
+.motion .dish.armed:not(.in) .slot { clip-path: inset(100% 0 0 0 round 24px); }
+.motion .dish.armed:not(.in) .slot img, .motion .dish.armed:not(.in) .slot .ph { scale: 1.06; }
+.motion .dish .sizes li { transition: opacity .4s var(--ease-out) calc(.45s + var(--k, 0) * 90ms), translate .5s var(--ease-out) calc(.45s + var(--k, 0) * 90ms); }
+.motion .dish.armed:not(.in) .sizes li { opacity: 0; translate: 0 8px; }
+.motion .dish .flavors .fw { transition: opacity .4s var(--ease-out) calc(.5s + var(--k, 0) * 70ms), translate .5s var(--ease-out) calc(.5s + var(--k, 0) * 70ms); }
+.motion .dish.armed:not(.in) .flavors .fw { opacity: 0; translate: 0 6px; }
+.motion .sauces .grp { transition: opacity .45s var(--ease-out) calc(.3s + var(--k, 0) * 90ms), translate .55s var(--ease-out) calc(.3s + var(--k, 0) * 90ms); }
+.motion .sauces.armed:not(.in) .grp { opacity: 0; translate: 0 8px; }
+.motion .sauces-line .sw { transition: opacity .4s var(--ease-out) calc(.3s + var(--k, 0) * 70ms), translate .5s var(--ease-out) calc(.3s + var(--k, 0) * 70ms), background-size .35s var(--ease-out); }
+.motion .sauces.armed:not(.in) .sw { opacity: 0; translate: 0 6px; }
+
+/* map: the street draws, blocks settle in, the pin drops; one pulse every 6s while open */
+.map .m-street { stroke-dasharray: 1; }
+.map .m-pin, .map .pulse { transform-box: fill-box; transform-origin: center; }
+.motion .map .m-street { transition: stroke-dashoffset 1.2s var(--ease-out); }
+.motion .map .m-blocks { transition: opacity .7s var(--ease-out); }
+.motion .map .m-label { transition: opacity .4s var(--ease-out) 1s; }
+.motion .map .m-pin { transition: opacity .3s var(--ease-out) 1.1s, translate .5s var(--ease-out) 1.1s; }
+.motion .map.armed:not(.in) .m-street { stroke-dashoffset: 1; }
+.motion .map.armed:not(.in) .m-blocks, .motion .map.armed:not(.in) .m-label { opacity: 0; }
+.motion .map.armed:not(.in) .m-pin { opacity: 0; translate: 0 -10px; }
+.map .pulse { opacity: 0; }
+.motion.is-open .map:not(.armed) .pulse, .motion.is-open .map.in .pulse { animation: pin-pulse 6s var(--ease-out) 1.8s infinite; }
+@keyframes pin-pulse { 0% { opacity: .9; scale: 1; } 26% { opacity: 0; scale: 1.85; } 100% { opacity: 0; scale: 1.85; } }
+
+/* hours: rows arrive, then today's pill fills from the left */
+.motion .hours tbody tr { transition: opacity .4s var(--ease-out) calc(var(--k, 0) * 40ms), translate .5s var(--ease-out) calc(var(--k, 0) * 40ms); }
+.motion .hours table.armed:not(.in) tbody tr { opacity: 0; translate: 0 6px; }
+.motion .hours tr.today th { transition: background-size .26s linear .4s, color 0s linear .5s; }
+.motion .hours tr.today td { transition: background-size .26s linear .66s, color 0s linear .74s; }
+.motion .hours table.armed:not(.in) tr.today th, .motion .hours table.armed:not(.in) tr.today td { background-size: 0% 100%; color: var(--red); }
+
+
+/* footer sign-off: the two logo bars wipe in, then their letters rise */
+.foot-mark .fm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .24em; margin-bottom: -.24em; }
+.foot-mark .fl { display: inline-block; }
+.foot-mark .fl.c { transform-origin: 30% 80%; }
+.motion .foot-mark .logo-h { transition: clip-path 1.1s var(--ease-out); clip-path: inset(0 0 0 0); }
+.motion .foot-mark.armed:not(.in) .logo-h { clip-path: inset(0 100% 0 0); }
+.motion .foot-mark .fl { transition: translate .7s var(--ease-out) calc(.3s + var(--k, 0) * 45ms); }
+.motion .foot-mark.armed:not(.in) .fl { translate: 0 105%; }
+.motion .foot-mark.armed:not(.in) .fl.c { rotate: -8deg; }
+
+/* replaying a title after an anchor jump hides it without a transition first */
+.snap, .snap * { transition: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  .anat-photo img { animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- icons: one stroke family, drawn for this page -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="ring" fill="none" d="M100 100m-80 0a80 80 0 1 1 160 0a80 80 0 1 1-160 0"/>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6.6 3h2.6l1.4 4.3-2 1.4a12 12 0 0 0 6.7 6.7l1.4-2 4.3 1.4v2.6A2.6 2.6 0 0 1 18.4 20 15.4 15.4 0 0 1 4 5.6 2.6 2.6 0 0 1 6.6 3Z"/></symbol>
+    <symbol id="i-ne" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8L12 2.8Z" stroke-linejoin="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1c.6 5.6 4.4 9.6 11 11-6.6 1.4-10.4 5.4-11 11-.6-5.6-4.4-9.6-11-11 6.6-1.4 10.4-5.4 11-11Z"/></symbol>
+    <!-- Mambas Shack logo, redrawn by hand on the measured grid of the owner's logo: bars with knocked-out letters -->
+    <symbol id="logo" viewBox="0 0 661 398"><mask id="logo-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="661" height="398"><rect width="661" height="398" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="2" stroke-linejoin="round"><polygon points="8,21 32,21 63.5,100 95,21 119,21 119,139 90,139 90,104 75,139 52,139 37,104 37,139 8,139"/><polygon points="255,21 279,21 310.5,100 342,21 366,21 366,139 337,139 337,104 322,139 299,139 284,104 284,139 255,139"/><polygon points="132,139 170,21 202,21 240,139 213,139 198,94 176,94 162,139"/><polygon points="458,139 496,21 528,21 566,139 539,139 524,94 502,94 488,139"/><polygon points="170,257 198,257 198,293 228,293 228,257 255,257 255,374 228,374 228,330 198,330 198,374 170,374"/><polygon points="268,374 308,257 338,257 378,374 357,374 337,329 311,329 289,374"/><polygon points="493,257 520,257 520,300 552,257 576,257 531,314 576,374 552,374 520,330 520,374 493,374"/><path d="M380 21H419C437 21 449 33 449 50V52C449 63 444 72 436 80C445 87 449 96 449 107V110C449 127 437 139 419 139H380Z"/></g><g fill="none" stroke="#000" stroke-linecap="square"><path d="M635 37H613.5A21.5 21.5 0 0 0 613.5 80A21.5 21.5 0 0 1 613.5 123H592" stroke-width="32"/><path d="M147 272H123.5A23.5 21.75 0 0 0 123.5 315.5A23.5 21.75 0 0 1 123.5 359H100" stroke-width="30"/><path d="M466 299A32.75 45.75 0 1 0 466 332" stroke-width="27" stroke-linecap="butt"/></g></mask><path fill="currentColor" mask="url(#logo-mask)" d="M0 0H661V163H0ZM78 235H581V398H78Z"/></symbol>
+    <!-- temporary two-color drawings, replaced by the real photos -->
+    <symbol id="ph-burger" viewBox="0 0 400 300">
+      <g stroke="#FDF9EE" stroke-width="5" stroke-linejoin="round">
+        <path d="M74 244H326q6 30-24 34H100q-30-4-26-34Z" fill="#DF1921"/>
+        <path d="M56 212H344q10 13 0 26H56q-10-13 0-26Z" fill="#DF1921"/>
+        <g fill="none" stroke="#DF1921" stroke-width="5"><ellipse cx="92" cy="205" rx="26" ry="5"/><ellipse cx="150" cy="206" rx="24" ry="5"/><ellipse cx="206" cy="204" rx="26" ry="5"/><ellipse cx="262" cy="206" rx="24" ry="5"/><ellipse cx="314" cy="205" rx="24" ry="5"/></g>
+        <path d="M58 172H342q9 13 0 26H58q-9-13 0-26Z" fill="#DF1921"/>
+        <path d="M60 150H340l-8 16h-26l-8 20-8-20H140l-7 14-7-14H68Z" fill="#DF1921"/>
+        <path d="M66 140q16 8 32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t28 0" fill="none" stroke="#DF1921" stroke-width="7"/>
+        <path d="M70 128C70 60 130 30 200 30s130 30 130 98Z" fill="#DF1921"/>
+      </g>
+      <path d="M118 78q18-24 52-30" fill="none" stroke="#FDF9EE" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ph-shake" viewBox="0 0 400 300">
+      <path d="M214 14 200 112" fill="none" stroke="#DF1921" stroke-width="12" stroke-linecap="round"/>
+      <path d="M214 14 200 112" fill="none" stroke="#FDF9EE" stroke-width="4" stroke-dasharray="10 12" stroke-linecap="round"/>
+      <g stroke="#FDF9EE" stroke-width="5" stroke-linejoin="round">
+        <path d="M150 128H250L236 280H164Z" fill="#DF1921"/>
+        <path d="M138 130c-8-28 16-40 32-36 2-26 30-36 50-24 22-12 48 4 44 26 20 2 30 20 22 34Z" fill="#DF1921"/>
+        <circle cx="206" cy="58" r="13" fill="#DF1921"/>
+      </g>
+      <g fill="none" stroke="#FDF9EE" stroke-width="5" stroke-linecap="round"><path d="M160 170h80M164 214h72M168 254h64"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="wrap bar">
+  <a class="logo-link bar-mark" href="#top" aria-label="Mambas Shack, inicio"><svg class="logo-svg" aria-hidden="true"><use href="#logo"/></svg></a>
+  <nav class="micro" aria-label="Secciones"><a href="#menu">Menú</a><a href="#visitanos">Visítanos</a></nav>
+  <a class="pill pill-sm js-ig" href="#" target="_blank" rel="noopener">Instagram <svg class="ico" aria-hidden="true"><use href="#i-ne"/></svg></a>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-stage">
+      <svg class="swirl swirl-a" viewBox="0 0 600 600" aria-hidden="true"><path d="M515.266 181.33C377.943 51.564 128.537 136.256 50.8123 293.565C-26.9127 450.874 125.728 600 125.728 600"/></svg>
+      <svg class="swirl swirl-b" viewBox="0 0 700 700" aria-hidden="true"><path d="M26.8838 528.274C193.934 689.816 480.051 637.218 594.397 451.983C708.742 266.748 543.953 2.22235 543.953 2.22235"/></svg>
+      <figure class="fl fl-a"><img src="img/cheeseburger.webp" alt="Cheese burger de Mambas Shack" width="1200" height="830" fetchpriority="high" decoding="async"></figure>
+      <figure class="fl fl-b"><img src="img/chicken-sandwich.webp" alt="Chicken sandwich de Mambas Shack" width="1200" height="798" decoding="async"></figure>
+      <div class="stamps" id="status" role="status" aria-live="polite"></div>
+      <div class="wrap hero-center">
+        <h1 class="poster" id="hero-title"><span class="sr-only">Mambas Shack: </span><span class="ln">Cheese</span><span class="ln">Burgers</span><span class="ln">&amp; Batidas</span></h1>
+        <p class="hero-intro" data-c="intro">Cheeseburgers y batidas hechas con siropes naturales de Sipi Soda Co. Lo que más se pide en Mambas Shack.</p>
+        <div class="hero-actions">
+          <a class="pill pill-solid" href="#menu">Ver el menú <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
+          <span class="call-wrap"><button class="pill js-call" type="button" aria-expanded="false" aria-controls="call-hero">Llamar <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></button><span class="call-menu" id="call-hero" hidden></span></span>
+        </div>
+        <div class="hero-labels micro">
+          <a href="#visitanos"><span data-c="area">Trujillo Alto · Hato Rey</span> <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
+          <span>Burgers · Batidas · Papas</span>
+          <span id="sample-note" hidden>Datos de ejemplo, por confirmar</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="curtain">
+  <section class="anatomy" id="anatomia" aria-labelledby="anat-title">
+    <div class="wrap">
+      <div class="anat-block" data-anat="cheese">
+        <div class="anatomy-head">
+          <h2 class="section-title" id="anat-title"><span class="bar-t">Anatomía de un cheeseburger</span></h2>
+          <p class="section-sub micro">Queso americano · Cebolla · Pepinillo · Salsa de la casa</p>
+        </div>
+        <div class="anat">
+          <div class="anat-photo"><figure class="slot"></figure></div>
+          <svg class="anat-arrows" aria-hidden="true"></svg>
+        </div>
+        <p class="micro anat-note" hidden>Foto próximamente</p>
+      </div>
+      <div class="anat-block" data-anat="chicken">
+        <div class="anatomy-head">
+          <h3 class="section-title"><span class="bar-t">Anatomía de un chicken burger</span></h3>
+          <p class="section-sub micro">Repollo · Salsa mamba · Pepinillos · Tenders fritos</p>
+        </div>
+        <div class="anat">
+          <div class="anat-photo"><figure class="slot"></figure></div>
+          <svg class="anat-arrows" aria-hidden="true"></svg>
+        </div>
+        <p class="micro anat-note" hidden>Foto próximamente</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band menu" id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="menu-head">
+        <h2 class="section-title" id="menu-title"><span class="bar-t">El menú</span></h2>
+      </div>
+      <ol class="dishes" id="dishes"></ol>
+      <div class="sauces also">
+        <div class="also-grid" id="also"></div>
+      </div>
+      <div class="menu-foot micro"><span data-c="payNote">Pagas con ATH Móvil · /MAMBASSHACK</span><span data-c="priceNote">Precios no incluyen IVU.</span><span>¿Alergias? Pregunta al ordenar.</span></div>
+    </div>
+  </section>
+
+  <section class="visit" id="visitanos" aria-labelledby="visit-title">
+    <div class="wrap">
+      <h2 class="section-title" id="visit-title"><span class="bar-t">Visítanos</span></h2>
+      <div class="locs" id="locs"></div>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-mark"><svg class="logo-h" viewBox="0 0 1200 163" role="img" aria-label="Mambas Shack">
+        <svg width="661" height="163" viewBox="0 0 661 163"><use href="#logo" width="661" height="398"/></svg>
+        <svg x="697" width="503" height="163" viewBox="78 235 503 163"><use href="#logo" width="661" height="398"/></svg>
+      </svg></p>
+    </div>
+    <div class="foot-grid">
+      <div>
+        <h2 class="micro">Contacto</h2>
+        <ul class="contact-list" id="contact-list">
+          <li><a class="js-ig" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg> <span class="ul" id="ig-handle">@mambas_shack</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="micro">Dónde</h2>
+        <p style="margin:0" id="foot-addr">Ubicación por confirmar</p>
+      </div>
+      <div>
+        <h2 class="micro">Cuándo</h2>
+        <p style="margin:0" id="foot-hours"></p>
+      </div>
+    </div>
+    <div class="foot-legal micro"><span>© <span id="year">2026</span> Mambas Shack</span><span id="legal-note">Precios y horario pueden cambiar.</span></div>
+  </div>
+  <button class="fab js-call hide" id="fab" type="button" aria-expanded="false" aria-controls="call-fab" aria-label="Llamar a Mambas Shack"><svg aria-hidden="true"><use href="#i-phone"/></svg></button>
+  <span class="call-menu call-menu-fab" id="call-fab" hidden></span>
+</footer>
+
+<script>
+/* ✏️ EDITA AQUÍ ————————————————————————————————————————————
+   Todo el contenido de la página sale de este bloque.
+   Horas en formato 24 h ("18:00"). Si cierra después de medianoche, pon la hora del día siguiente ("02:00").
+   Días: 0 = domingo, 1 = lunes … 6 = sábado. null = cerrado ese día.
+   Fotos: pon la URL de cada foto. "" = dibujo temporal. null = no se muestra nada en ese lugar. */
+const CONTENT = {
+  sample: false,                        // datos reales; las fotos siguen siendo de referencia (ver photoNote)
+  name: "Mambas Shack",
+  intro: "Cheeseburgers y batidas hechas con siropes naturales de Sipi Soda Co. Lo que más se pide en Mambas Shack.",
+  instagram: "mambas_shack",            // sin @
+  athMovil: "/MAMBASSHACK",             // del letrero del local
+  priceNote: "Precios no incluyen IVU.",
+  // dos locales · horas en formato 24 h · 0 = domingo … 6 = sábado · null = cerrado
+  // delivery: url "" = se muestra sin enlace. Cambia las búsquedas por el enlace exacto de cada tienda cuando lo tengas.
+  locations: [
+    { name: "Trujillo Alto", street: "24 Calle Muñoz Rivera", locality: "Trujillo Alto", postalCode: "00976",
+      mapsQuery: "24 Calle Muñoz Rivera, Trujillo Alto, PR 00976", phone: "(787) 245-1157", tel: "+17872451157",
+      hours: { 0: null, 1: null, 2: null, 3: { open: "11:00", close: "21:00" }, 4: { open: "11:00", close: "21:00" }, 5: { open: "11:00", close: "21:00" }, 6: { open: "11:00", close: "21:00" } },
+      delivery: [{ name: "DoorDash", url: "https://www.doordash.com/store/mambas-shack-trujillo-alto-27490861/30223546/" }, { name: "Uber Eats", url: "https://www.ubereats.com/store/mambas-shack-trujillo-alto/VJ9Cb0mbU-ej9NNBXPRVPA" }] },
+    { name: "Hato Rey", street: "Calle Guarionex #51", locality: "San Juan", postalCode: "00918",
+      mapsQuery: "51 Calle Guarionex, San Juan, PR 00918", phone: "(939) 775-0778", tel: "+19397750778",
+      hours: { 0: null, 1: null, 2: { open: "11:00", close: "21:00" }, 3: { open: "11:00", close: "21:00" }, 4: { open: "11:00", close: "21:00" }, 5: { open: "11:00", close: "21:00" }, 6: { open: "11:00", close: "21:00" } },
+      delivery: [{ name: "DoorDash", url: "https://www.doordash.com/store/mambas-shack-san-juan-52631759/123239546/" }, { name: "Uva", url: "https://shop.pideuva.com/restaurants/mambas-shack-hato-rey" }] }
+  ],
+  photos: {
+    anatomy: "img/cheeseburger.webp",
+    chicken: "img/chicken-sandwich.webp", // chicken burger (sin "Foto de referencia")
+    burgers: null,                      // foto de los cheese burgers en el menú (null = sin foto)
+    batidos: null                       // foto de un batido (null = sin foto)
+  },
+  photoNote: "",      // ⚠️ bórralo ("") cuando subas fotos reales de Mambas Shack
+  // los más pedidos
+  burgers: { name: "Cheese Burger", desc: "Pepinillo, cebolla, salsa de la casa y queso americano.",
+    sizes: [{ label: "Sencillo", oz: "3 oz", price: 8.5 }, { label: "Doble", oz: "6 oz", price: 13 }, { label: "Triple", oz: "9 oz", price: 17 }] },
+  batidos: { name: "Batidas", desc: "Hechas con siropes naturales de", price: 7.5,
+    flavors: ["Vanilla", "Choco", "Fresa", "Oreo", "Maní"],
+    syrup: { logo: "img/sipi-soda.png", alt: "Sipi Soda Co." }, // el logo cierra la frase de arriba
+    // sabor de la semana con BATCH (null = no mostrar)
+    weekly: { title: "Sabor de la semana", text: "Cada semana, un sabor distinto por tiempo limitado. ¡Pregunta cuál es el de esta semana!",
+      collab: "En colaboración con", partner: "BATCH", logo: "img/batch.png" } },
+  // también en el menú
+  also: [
+    { name: "Chicken Sandwich", desc: "Repollo, salsa mamba, pepinillos, tenders fritos.", items: [["Classic", 9], ["Spicy", 9], ["Bacon Cheddar", 10], ["Spicy Bacon Cheddar", 10]] },
+    { name: "Papas", desc: "Hechas homemade.", items: [["Plain", 3], ["Queso", 4], ["Bacon Queso", 4], ["Mambas", 5, "Cerdo BBQ, salsa mambas, salsa queso, smoked gouda"]] },
+    { name: "Kids Combo / Sides", items: [["Tender Combo", 10, "2 tenders fritos, papas pequeñas y refresco"], ["Burger Combo", 10, "Burger solo queso, papas pequeñas y refresco"], ["Bacon", 1.5], ["Salsa queso", 2]] },
+    { name: "Bebidas", items: [["Cervezas", 7, "Santurce Brewery · solo en Hato Rey"], ["Coca Cola", 2], ["Agua", 2], ["Sprite", 2], ["Coke Zero", 2]] }
+  ],
+  /* anatomía: "tip" = punta de la flecha, en % de la foto (x, y). "side" = lado de la etiqueta. "y" = altura de la etiqueta en % del cuadro. */
+  anatomy: [
+    { label: "Pan", text: "Suave y dorado, arriba y abajo.", side: "right", y: 10, tip: [82, 17] },
+    { label: "Salsa y pepinillo", text: "La salsa de la casa, sobre el pepinillo.", side: "right", y: 38, tip: [64, 41] },
+    { label: "Queso americano", text: "Derretido sobre la carne.", side: "right", y: 68, tip: [63, 74] },
+    { label: "Cebolla", text: "Encima de la carne, como en el letrero.", side: "left", y: 28, tip: [28, 46] },
+    { label: "Carne", text: "Sencillo, doble o triple: tú decides.", side: "left", y: 60, tip: [6, 68] }
+  ],
+  /* anatomía del chicken burger: mismas reglas */
+  chickenAnatomy: [
+    { label: "Pan", text: "Suave y dorado, arriba y abajo.", side: "right", y: 12, tip: [86, 24] },
+    { label: "Repollo y salsa mamba", text: "Fresco, cremoso y encima de todo.", side: "right", y: 46, tip: [80, 50] },
+    { label: "Tenders fritos", text: "Pollo frito, bien crujiente.", side: "left", y: 40, tip: [5, 62] },
+    { label: "Queso cheddar", text: "En el Bacon Cheddar y el Spicy Bacon Cheddar.", side: "left", y: 74, tip: [30, 76] }
+  ]
+};
+/* ——————————————————————————————————————————————— fin de EDITA AQUÍ */
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const SVGNS = "http://www.w3.org/2000/svg";
+const DAYS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+const DAYS_LOWER = ["el domingo", "el lunes", "el martes", "el miércoles", "el jueves", "el viernes", "el sábado"];
+
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else n.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) n.append(k);
+  return n;
+}
+function svgEl(tag, attrs = {}) { const n = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; }
+function useIcon(id, cls) { const s = svgEl("svg", { "aria-hidden": "true" }); if (cls) s.setAttribute("class", cls); s.append(svgEl("use", { href: "#" + id })); return s; }
+
+/* ——— prices: raised cents ——— */
+function priceText(p) { return "$" + (Number.isInteger(p) ? p : p.toFixed(2)); }
+function priceNode(p, prefix = "") {
+  const whole = Math.floor(p), cents = Math.round((p - whole) * 100);
+  const n = el("span", { class: "price" }, el("span", { class: "cur", "aria-hidden": "true", text: prefix + "$" }), el("span", { "aria-hidden": "true", text: String(whole) }));
+  if (cents) n.append(el("sup", { "aria-hidden": "true", text: String(cents).padStart(2, "0") }));
+  n.append(el("span", { class: "sr-only", text: prefix + priceText(p) }));
+  return n;
+}
+
+/* ——— photo slots ——— */
+function fillSlot(slot, url, art, alt, note = CONTENT.photoNote) {
+  slot.textContent = "";
+  if (url) {
+    slot.classList.add("has-photo");
+    slot.append(el("img", { src: url, alt, decoding: "async" }));
+    if (note) slot.append(el("figcaption", { class: "micro", text: note }));
+    return;
+  }
+  const s = svgEl("svg", { class: "ph", viewBox: "0 0 400 300", role: "img", "aria-label": alt + " (dibujo temporal)" });
+  s.append(svgEl("use", { href: "#" + art }));
+  slot.append(s, el("figcaption", { class: "micro", text: "Foto próximamente" }));
+}
+
+/* ——— links ——— */
+
+
+/* ——— hours (Puerto Rico is UTC−4 all year, no daylight saving) ——— */
+function toMin(t) { const [h, m] = t.split(":").map(Number); return h * 60 + m; }
+function fmtTime(t) {
+  const m = toMin(t); const h = Math.floor(m / 60) % 24, mm = m % 60;
+  if (h === 0 && mm === 0) return "medianoche";
+  const ap = h < 12 ? "a. m." : "p. m."; const h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${h12}:${String(mm).padStart(2, "0")} ${ap}`;
+}
+function prNow(nowMs) { const d = new Date(nowMs - 4 * 3600 * 1000); return { day: d.getUTCDay(), min: d.getUTCHours() * 60 + d.getUTCMinutes() }; }
+function intervals(hours) {
+  const out = [];
+  for (let d = 0; d < 7; d++) {
+    const h = hours[d]; if (!h) continue;
+    const s = d * 1440 + toMin(h.open); let e = d * 1440 + toMin(h.close);
+    if (e <= s) e += 1440;
+    out.push({ day: d, s, e, open: h.open, close: h.close });
+  }
+  return out;
+}
+function computeStatus(hours, nowMs) {
+  const { day, min } = prNow(nowMs); const m = day * 1440 + min; const W = 10080;
+  const iv = intervals(hours);
+  for (const i of iv) for (const off of [0, W]) {
+    if (m + off >= i.s && m + off < i.e) { const left = i.e - (m + off); return { open: true, soon: left <= 60, close: i.close, minutesLeft: left }; }
+  }
+  let best = null;
+  for (const i of iv) for (const off of [0, W]) { const s = i.s + off; if (s > m && (!best || s < best.s)) best = { ...i, s }; }
+  if (!best) return { open: false };
+  const daysAhead = Math.floor(best.s / 1440) - day;
+  const when = daysAhead === 0 ? "hoy" : daysAhead === 1 ? "mañana" : DAYS_LOWER[best.day];
+  return { open: false, nextWhen: when, nextOpen: best.open, nextIn: best.s - m };
+}
+
+const nb = t => t.replace(/ /g, "\u00a0");
+const SHORT_DAY = { "el domingo": "dom", "el lunes": "lun", "el martes": "mar", "el miércoles": "mié", "el jueves": "jue", "el viernes": "vie", "el sábado": "sáb" };
+function stampFor(l, st) {
+  const state = st.open ? (st.soon ? "soon" : "open") : "closed";
+  const word = st.open ? (st.soon ? "Cierra pronto" : "Abierto") : "Cerrado";
+  const when = st.open ? `hasta las ${nb(fmtTime(st.close))}`
+    : st.nextOpen ? `abre ${SHORT_DAY[st.nextWhen] || st.nextWhen} ${nb(fmtTime(st.nextOpen).replace(":00", ""))}` : "";
+  const ring = svgEl("svg", { viewBox: "0 0 200 200", "aria-hidden": "true" });
+  const text = svgEl("text"), tp = svgEl("textPath", { href: "#ring", textLength: "498", lengthAdjust: "spacing" });
+  tp.textContent = `MAMBAS SHACK · ${l.name.toUpperCase()} · `;
+  text.append(tp); ring.append(text);
+  return el("p", { class: "stamp", "data-state": state, "data-loc": l.name },
+    ring,
+    el("span", { class: "stamp-word", "aria-hidden": "true", text: word }),
+    el("span", { class: "stamp-detail", "aria-hidden": "true", text: `${nb(l.name)}\n${when}` }),
+    el("span", { class: "sr-only", text: `${l.name}: ${word.toLowerCase()}, ${when.replace(/\u00a0/g, " ")}.` }));
+}
+function renderStatus() {
+  const now = Date.now(), box = $("#status");
+  const next = CONTENT.locations.map(l => stampFor(l, computeStatus(l.hours, now)));
+  // only touch the DOM when something changed, so screen readers announce real changes only
+  const sig = next.map(n => n.textContent).join("|");
+  if (box.dataset.sig !== sig) { box.textContent = ""; box.append(...next); box.dataset.sig = sig; }
+  const today = prNow(now).day;
+  $$("#locs tbody tr").forEach(tr => tr.classList.toggle("today", Number(tr.dataset.day) === today));
+}
+
+/* ——— render ——— */
+function renderContent() {
+  $$('[data-c="name"]').forEach(n => n.textContent = CONTENT.name);
+  $$('[data-c="intro"]').forEach(n => n.textContent = CONTENT.intro);
+  $$('[data-c="area"]').forEach(n => n.textContent = CONTENT.locations.map(l => l.name).join(" · "));
+  $$('[data-c="payNote"]').forEach(n => n.textContent = "Pagas con ATH Móvil · " + CONTENT.athMovil);
+  $$('[data-c="priceNote"]').forEach(n => n.textContent = CONTENT.priceNote);
+  $("#year").textContent = new Date().getFullYear();
+  $$(".js-ig").forEach(a => a.href = "https://instagram.com/" + CONTENT.instagram);
+  $("#ig-handle").textContent = "@" + CONTENT.instagram;
+
+  // footer: a phone per location, both addresses, both schedules
+  const list = $("#contact-list");
+  $$(".ph-item", list).forEach(n => n.remove());
+  CONTENT.locations.forEach(l => list.append(el("li", { class: "ph-item" },
+    el("span", { class: "phone" }, useIcon("i-phone"), " ", el("a", { href: "tel:" + l.tel }, el("span", { class: "ul", text: l.phone })), el("span", { class: "micro ph-loc", text: l.name })),
+    el("button", { class: "copy-btn", type: "button", "data-copy-text": l.phone }, "Copiar"))));
+  const fa = $("#foot-addr"); fa.textContent = "";
+  CONTENT.locations.forEach(l => fa.append(el("span", { class: "fa", text: `${l.name}: ${l.street}` })));
+  const fh = $("#foot-hours"); fh.textContent = "";
+  CONTENT.locations.forEach(l => fh.append(el("span", { class: "fa", text: `${l.name}: ${hoursSummary(l.hours)}` })));
+
+  renderLocations();
+  renderMenu();
+  renderAnatomies();
+  renderJsonLd();
+}
+
+/* "mié–sáb, 11:00 a. m.–9:00 p. m." when the open days share hours and run in a row */
+function hoursSummary(h) {
+  const order = [1, 2, 3, 4, 5, 6, 0], abbr = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+  const open = order.filter(d => h[d]);
+  if (!open.length) return "cerrado";
+  const same = open.every(d => h[d].open === h[open[0]].open && h[d].close === h[open[0]].close);
+  const run = open.every((d, i) => i === 0 || order.indexOf(d) === order.indexOf(open[i - 1]) + 1);
+  if (same && run) return `${abbr[open[0]]}–${abbr[open[open.length - 1]]}, ${fmtTime(h[open[0]].open)}–${fmtTime(h[open[0]].close)}`;
+  return open.map(d => `${abbr[d]} ${fmtTime(h[d].open)}–${fmtTime(h[d].close)}`).join(" · ");
+}
+
+function renderLocations() {
+  const box = $("#locs"); box.textContent = "";
+  CONTENT.locations.forEach((l, i) => {
+    const full = [l.street, l.locality, l.postalCode ? "PR " + l.postalCode : "PR"].join(", ");
+    const body = el("tbody");
+    for (const d of [1, 2, 3, 4, 5, 6, 0]) {
+      const h = l.hours[d];
+      body.append(el("tr", { "data-day": d, style: `--k:${body.childElementCount}` }, el("th", { scope: "row", text: DAYS[d] }), el("td", { text: h ? `${fmtTime(h.open)} – ${fmtTime(h.close)}` : "Cerrado" })));
+    }
+    const q = encodeURIComponent(l.mapsQuery);
+    box.append(el("article", { class: "loc", "aria-labelledby": "loc-" + i },
+      el("h3", { class: "section-title", id: "loc-" + i }, el("span", { class: "bar-t", text: l.name })),
+      el("p", { class: "poster addr", text: l.street }),
+      el("p", { class: "addr-sub" }, el("span", { text: [l.locality, l.postalCode ? "PR " + l.postalCode : "PR"].join(", ") }), el("button", { class: "copy-btn", type: "button", "data-copy-text": full }, "Copiar dirección")),
+      el("div", { class: "visit-actions" },
+        el("a", { class: "pill pill-solid pill-sm", href: "https://www.google.com/maps/search/?api=1&query=" + q, target: "_blank", rel: "noopener" }, "Google Maps ", useIcon("i-ne", "ico")),
+        el("a", { class: "pill pill-sm", href: "https://waze.com/ul?q=" + q + "&navigate=yes", target: "_blank", rel: "noopener" }, "Waze ", useIcon("i-ne", "ico")),
+        el("a", { class: "pill pill-sm", href: "tel:" + l.tel }, l.phone + " ", useIcon("i-phone", "ico"))),
+      l.delivery && l.delivery.length ? el("div", { class: "delivery" },
+        el("h4", { class: "micro", text: "Pide a domicilio" }),
+        el("div", { class: "delivery-apps" }, l.delivery.map(d => d.url
+          ? el("a", { class: "pill pill-sm", href: d.url, target: "_blank", rel: "noopener" }, d.name + " ", useIcon("i-ne", "ico"))
+          : el("span", { class: "pill pill-sm pill-static", text: d.name })))) : null,
+      el("div", { class: "hours" }, el("h4", { class: "micro", style: "margin:0 0 12px", text: "Horario" }),
+        el("table", {}, el("caption", { class: "sr-only", text: "Horario de " + l.name }), body))));
+  });
+}
+
+function renderMenu() {
+  const list = $("#dishes"); list.textContent = "";
+  const B = CONTENT.burgers, S = CONTENT.batidos;
+  const row = (photoKey, art, alt, ...text) => {
+    const photo = CONTENT.photos[photoKey];
+    const slot = photo === null ? null : el("figure", { class: "slot" });
+    if (slot) fillSlot(slot, photo, art, alt);
+    return el("li", { class: slot ? "dish" : "dish no-photo" }, el("div", { class: "dish-text" }, ...text), slot);
+  };
+  // 1. cheese burgers: three sizes, three prices
+  const sizes = el("ul", { class: "sizes" }, B.sizes.map((z, k) => el("li", { style: `--k:${k}` }, el("span", { class: "micro size-label" }, z.label, z.oz ? el("span", { class: "size-oz", text: z.oz }) : null), priceNode(z.price))));
+  if (CONTENT.photos.burgers === null) {
+    list.append(el("li", { class: "dish dish-ladder" },
+      el("div", { class: "dish-text" }, el("div", { class: "dish-top" }, el("h3", { class: "poster", text: B.name })), el("p", { class: "dish-desc", text: B.desc })),
+      el("div", { class: "ladder" }, sizes)));
+  } else list.append(row("burgers", "ph-burger", "Cheese burger de Mambas Shack",
+    el("div", { class: "dish-top" }, el("h3", { class: "poster", text: B.name })),
+    el("p", { class: "dish-desc", text: B.desc }), sizes));
+  // 2. batidos: one price, five flavors
+  const fl = el("ul", { class: "flavors" }, S.flavors.map((f, k) => el("li", { class: "fw", style: `--k:${k}`, text: f })));
+  // the last word stays on the same line as the logo
+  const dw = S.desc.trim().split(" "), dlast = dw.pop();
+  const sdesc = el("p", { class: "dish-desc syrup-desc" }, dw.join(" ") + " ",
+    el("span", { style: "white-space:nowrap" }, dlast + " ", S.syrup ? el("img", { class: "syrup-logo", src: S.syrup.logo, alt: S.syrup.alt, width: "480", height: "412", decoding: "async" }) : null));
+  const W = S.weekly;
+  const wk = W ? el("div", { class: "weekly" },
+    el("p", { class: "micro weekly-collab" }, W.collab + " ", el("img", { class: "weekly-logo", src: W.logo, alt: W.partner, width: "397", height: "119", decoding: "async" })),
+    el("h4", { class: "poster weekly-title", text: W.title }),
+    el("p", { class: "weekly-text", text: W.text })) : null;
+  if (CONTENT.photos.batidos === null) {
+    list.append(el("li", { class: "dish dish-shake" },
+      el("div", { class: "dish-text" }, el("div", { class: "dish-top" }, el("h3", { class: "poster", text: S.name }), priceNode(S.price)), sdesc),
+      fl, wk));
+  } else list.append(row("batidos", "ph-shake", "Batida de Mambas Shack",
+    el("div", { class: "dish-top" }, el("h3", { class: "poster", text: S.name }), priceNode(S.price)),
+    sdesc, fl, wk));
+  // también en el menú
+  const grid = $("#also"); grid.textContent = "";
+  CONTENT.also.forEach((g, k) => grid.append(el("div", { class: "grp", style: `--k:${k}` },
+    el("h4", {}, el("span", { text: g.name })), g.desc ? el("p", { class: "micro grp-desc", text: g.desc }) : null,
+    el("ul", {}, g.items.map(([n, pr, d]) => el("li", {}, el("span", {}, n, d ? el("span", { class: "micro it-desc", text: d }) : null), el("span", { class: "dots", "aria-hidden": "true" }), el("span", { class: "pr", text: "$" + pr.toFixed(2) })))))));
+}
+
+const ANATOMIES = () => [
+  { key: "cheese", photo: CONTENT.photos.anatomy, alt: "Las capas de un cheeseburger", labels: CONTENT.anatomy },
+  { key: "chicken", photo: CONTENT.photos.chicken, alt: "Las capas de un chicken burger de Mambas Shack", labels: CONTENT.chickenAnatomy, note: "" }
+];
+function renderAnatomies() {
+  ANATOMIES().forEach(a => { const b = $(`.anat-block[data-anat="${a.key}"]`); if (b && a.labels) renderAnatomy(b, a); });
+}
+function renderAnatomy(block, a) {
+  const caption = "note" in a ? a.note : CONTENT.photoNote;
+  fillSlot($(".slot", block), a.photo, "ph-burger", a.alt, caption);
+  const note = $(".anat-note", block);
+  note.hidden = !!a.photo && !caption;
+  note.textContent = a.photo ? caption : "Foto próximamente";
+  const fig = $(".anat", block);
+  $$(".anat-label", fig).forEach(n => n.remove());
+  // phones: one row above the burger and one below; each row ordered left to right by where its arrow points, so no arrow crosses a label
+  const rows = { top: [], bottom: [] };
+  a.labels.forEach((c, i) => rows[c.tip[1] <= 50 ? "top" : "bottom"].push(i));
+  const place = {};
+  for (const [r, list] of Object.entries(rows)) {
+    list.sort((x, y) => a.labels[x].tip[0] - a.labels[y].tip[0]);
+    list.forEach((i, k) => { place[i] = { order: (r === "top" ? 0 : 100) + k, span: 6 / Math.max(1, list.length) }; });
+  }
+  a.labels.forEach((c, i) => {
+    // phones: labels for the upper half of the burger sit above it, the rest below
+    const row = c.tip[1] < 50 ? "top" : "bottom";
+    fig.append(el("div", { class: "anat-label", "data-side": c.side, "data-row": row, "data-i": i,
+      style: `--d:${i * .14}s;--x:${c.side === "left" ? 18.6 : 81.4}%;--y:${c.y}%;order:${place[i].order};grid-column:span ${place[i].span}` },
+      el("span", { class: "micro", text: c.label }), el("p", { text: c.text })));
+  });
+  const draw = () => drawArrows(block, a);
+  draw();
+  $$(".anat-label", fig).forEach(l => {
+    const i = Number(l.dataset.i);
+    l.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") hotLabel(block, l, i, true); });
+    l.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hotLabel(block, l, i, false); });
+    l.addEventListener("click", () => { hotLabel(block, l, i, true); clearTimeout(l._t); l._t = setTimeout(() => hotLabel(block, l, i, false), 1400); });
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(draw).observe(fig);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  // draw-in, armed only when the figure starts below the fold and motion is allowed
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window && fig.getBoundingClientRect().top > innerHeight) {
+    fig.classList.add("armed");
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { fig.classList.add("drawn"); io.disconnect(); } }, { threshold: .3 });
+    io.observe(fig);
+  }
+}
+
+/* exploring a label re-traces its arrow and underlines its title */
+function hotLabel(block, label, i, on) {
+  label.classList.toggle("hot", on);
+  const fig = $(".anat", block);
+  if (!on || !MOTION || fig.classList.contains("armed") && !fig.classList.contains("drawn")) return;
+  $$(`.anat-arrows g[data-i="${i}"] .shaft`, block).forEach(p => p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 350, easing: "cubic-bezier(.23,1,.32,1)" }));
+  $$(`.anat-arrows g[data-i="${i}"] .head`, block).forEach(p => p.animate([{ opacity: 0 }, { opacity: 0, offset: .7 }, { opacity: 1 }], { duration: 380 }));
+}
+
+/* arrows are measured from the laid-out labels and photo, so they land right at every width */
+function drawArrows(block, a) {
+  const fig = $(".anat", block), svg = $(".anat-arrows", block), photo = $(".anat-photo", block);
+  const desk = matchMedia("(min-width: 900px)").matches;
+  $$(".anat-label", fig).forEach(l => { if (desk) { l.style.left = l.style.getPropertyValue("--x"); l.style.top = l.style.getPropertyValue("--y"); } else { l.style.left = ""; l.style.top = ""; } });
+  const F = fig.getBoundingClientRect(), P = photo.getBoundingClientRect();
+  if (!F.width) return;
+  svg.setAttribute("viewBox", `0 0 ${F.width} ${F.height}`);
+  svg.textContent = "";
+  const layers = { under: svgEl("g"), over: svgEl("g") };
+  a.labels.forEach((c, i) => {
+    const L = $(`.anat-label[data-i="${i}"]`, fig).getBoundingClientRect();
+    const tx = P.left - F.left + P.width * c.tip[0] / 100, ty = P.top - F.top + P.height * c.tip[1] / 100;
+    let sx, sy;
+    if (desk) { sx = c.side === "left" ? L.right - F.left + 10 : L.left - F.left - 10; sy = L.top - F.top + 9; }
+    else {
+      const above = L.bottom <= P.top + 1;
+      sx = Math.min(Math.max(tx, L.left - F.left + 12), L.right - F.left - 12);
+      sy = above ? L.bottom - F.top + 6 : L.top - F.top - 6;
+    }
+    const mx = (sx + tx) / 2, my = (sy + ty) / 2, dx = tx - sx, dy = ty - sy, len = Math.hypot(dx, dy) || 1;
+    const bow = (i % 2 ? -1 : 1) * Math.min(48, len * .2);
+    const cx = mx - dy / len * bow, cy = my + dx / len * bow;
+    const shaft = `M${sx} ${sy}Q${cx} ${cy} ${tx} ${ty}`;
+    const ax = tx - cx, ay = ty - cy, al = Math.hypot(ax, ay) || 1, ux = ax / al, uy = ay / al, h = 11, w = .5;
+    const pt = t => [tx - h * (ux * Math.cos(t) - uy * Math.sin(t)), ty - h * (uy * Math.cos(t) + ux * Math.sin(t))];
+    const [p1, p2] = [pt(w), pt(-w)];
+    const head = `M${p1[0]} ${p1[1]}L${tx} ${ty}L${p2[0]} ${p2[1]}`;
+    for (const k of ["under", "over"]) {
+      const g = svgEl("g", { class: k, "data-i": i, style: `--d:${i * .14}s` });
+      g.append(svgEl("path", { class: "shaft", d: shaft, pathLength: "1" }), svgEl("path", { class: "head", d: head }));
+      layers[k].append(g);
+    }
+  });
+  svg.append(layers.under, layers.over);
+}
+
+function renderJsonLd() {
+  const order = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const offer = p => ({ "@type": "Offer", price: p.toFixed(2), priceCurrency: "USD" });
+  const menu = { "@type": "Menu", inLanguage: "es", hasMenuSection: [
+    { "@type": "MenuSection", name: CONTENT.burgers.name, description: CONTENT.burgers.desc, hasMenuItem: CONTENT.burgers.sizes.map(z => ({ "@type": "MenuItem", name: `${CONTENT.burgers.name} ${z.label}${z.oz ? " " + z.oz : ""}`, offers: offer(z.price) })) },
+    { "@type": "MenuSection", name: CONTENT.batidos.name, description: `${CONTENT.batidos.desc} ${CONTENT.batidos.syrup ? CONTENT.batidos.syrup.alt : ""}`.trim(), hasMenuItem: CONTENT.batidos.flavors.map(f => ({ "@type": "MenuItem", name: `Batida ${f}`, offers: offer(CONTENT.batidos.price) }))
+      .concat(CONTENT.batidos.weekly ? [{ "@type": "MenuItem", name: `Batida: ${CONTENT.batidos.weekly.title}`, description: `${CONTENT.batidos.weekly.text} ${CONTENT.batidos.weekly.collab} ${CONTENT.batidos.weekly.partner}.`, offers: offer(CONTENT.batidos.price) }] : []) },
+    ...CONTENT.also.map(g => ({ "@type": "MenuSection", name: g.name, hasMenuItem: g.items.map(([n, pr]) => ({ "@type": "MenuItem", name: n, offers: offer(pr) })) }))
+  ] };
+  const graph = CONTENT.locations.map((l, i) => {
+    const address = { "@type": "PostalAddress", streetAddress: l.street, addressLocality: l.locality, addressRegion: "PR", addressCountry: "PR" };
+    if (l.postalCode) address.postalCode = l.postalCode;
+    return {
+      "@type": "Restaurant", "@id": "#local-" + i, name: `${CONTENT.name} (${l.name})`, description: CONTENT.intro,
+      servesCuisine: ["Hamburguesas", "Cheeseburgers", "Batidas"], priceRange: "$", paymentAccepted: "ATH Móvil",
+      telephone: l.tel, sameAs: ["https://instagram.com/" + CONTENT.instagram], address,
+      openingHoursSpecification: Object.entries(l.hours).filter(([, h]) => h).map(([d, h]) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: order[d], opens: h.open, closes: h.close })),
+      hasMenu: menu
+    };
+  });
+  let el2 = document.getElementById("ld-restaurant");
+  if (!el2) { el2 = document.createElement("script"); el2.type = "application/ld+json"; el2.id = "ld-restaurant"; document.head.append(el2); }
+  el2.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+}
+
+/* ——— copy buttons ——— */
+function setupCopy() {
+  $$("[data-copy-text]").forEach(b => b.addEventListener("click", () => {
+    const text = b.dataset.copyText;
+    const done = () => { const t = b.textContent; b.textContent = "Copiado"; setTimeout(() => b.textContent = t, 1600); };
+    const fallback = () => { const target = b.previousElementSibling || b; const r = document.createRange(); r.selectNodeContents(target); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); };
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch { fallback(); }
+  }));
+}
+
+/* ——— call chooser: pick Trujillo Alto or Hato Rey ——— */
+function setupCall() {
+  const closeAll = () => { $$(".call-menu").forEach(m => m.hidden = true); $$(".js-call").forEach(b => b.setAttribute("aria-expanded", "false")); };
+  $$(".js-call").forEach(btn => {
+    const menu = document.getElementById(btn.getAttribute("aria-controls")); if (!menu) return;
+    menu.textContent = "";
+    CONTENT.locations.forEach(l => menu.append(el("a", { href: "tel:" + l.tel }, el("span", { class: "cm-loc", text: l.name }), el("span", { class: "cm-num", text: l.phone }))));
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const opening = menu.hidden; closeAll();
+      if (opening) { menu.hidden = false; btn.setAttribute("aria-expanded", "true"); const f = $("a", menu); if (f) f.focus(); }
+    });
+    menu.addEventListener("keydown", e => { if (e.key === "Escape") { closeAll(); btn.focus(); } });
+  });
+  document.addEventListener("click", e => { if (!e.target.closest(".call-menu")) closeAll(); });
+}
+
+/* ——— floating call button: hidden over the hero actions and the footer ——— */
+let fabUpdate = () => {};
+function setupFab() {
+  const fab = $("#fab"); if (!fab) return; if (!("IntersectionObserver" in window)) { fab.classList.remove("hide"); return; }
+  const seen = new Map(), hero = $(".hero"), acts = $(".hero-actions");
+  // the hero stays "on screen" under the rising page, so it only counts until the page has covered half of it
+  fabUpdate = () => fab.classList.toggle("hide", [...seen].some(([t, on]) => on && !(t === acts && hero.classList.contains("under"))));
+  const io = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target, e.isIntersecting)); fabUpdate(); }, { threshold: [0, .15] });
+  io.observe($(".hero-actions")); io.observe($(".foot-grid")); const lc = $("#locs"); if (lc) io.observe(lc);
+}
+
+/* ——— MOTION ———
+   Elements that start off-screen are "armed" (hidden state) and revealed once when they enter.
+   Anything already on screen, or any visit with reduced motion, stays exactly as rendered. */
+const MOTION = !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window;
+if (MOTION) document.documentElement.classList.add("motion");
+const revealIO = MOTION ? new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  (e.target._rv || [e.target]).forEach(t => t.classList.add("in"));
+  revealIO.unobserve(e.target);
+}), { rootMargin: "0px 0px -12% 0px" }) : null;
+
+function reveal(trigger, targets = [trigger]) {
+  if (!MOTION || !trigger) return;
+  if (trigger.getBoundingClientRect().top < innerHeight * .88) return;
+  targets.forEach(t => t.classList.add("armed"));
+  trigger._rv = targets; revealIO.observe(trigger);
+}
+
+/* words in their own masks; a trailing comma becomes its own beat */
+function splitWords(node) {
+  if (!node || node.classList.contains("split")) return;
+  const words = node.textContent.trim().split(/\s+/);
+  node.textContent = ""; node.classList.add("split");
+  let n = 0;
+  words.forEach((w, k) => {
+    if (k) node.append(" ");
+    const comma = w.endsWith(",") && w.length > 1, base = comma ? w.slice(0, -1) : w;
+    node.append(el("span", { class: "w" }, el("span", { class: "wi", style: `--i:${n++}`, text: base })));
+    if (comma) node.append(el("span", { class: "wc", text: "," }));
+  });
+  node.style.setProperty("--n", n);
+}
+function splitLetters(node, k0 = 0) {
+  const text = node.textContent.trim();
+  node.textContent = "";
+  const mask = el("span", { class: "fm", "aria-hidden": "true" });
+  [...text].forEach((ch, k) => mask.append(el("span", { class: ch === "," ? "fl c" : "fl", style: `--k:${k0 + k}`, text: ch })));
+  node.append(el("span", { class: "sr-only", text }), mask);
+}
+
+function setupMotion() {
+  // section titles and the address: words rise, the comma lands last
+  $$(".section-title, .addr").forEach(t => { const inner = $(".bar-t", t) || t; splitWords(inner); reveal(t, inner === t ? [t] : [t, inner]); });
+  $$(".anatomy-head .section-sub").forEach(n => { n.classList.add("rv-fade"); n.style.setProperty("--dl", ".25s"); reveal(n); });
+  // menu band: night falls; dishes and sauces arrive in order
+  reveal($("#menu"));
+  $$(".dish").forEach(d => { splitWords($("h3", d)); reveal(d); });
+  reveal($(".sauces"));
+  // visit: map draws, hours arrive and today fills
+  $$(".hours table").forEach(t => reveal(t));
+  // footer sign-off
+
+  reveal($(".foot-mark"));
+  // anchor jumps replay the target's title once it lands
+  if (MOTION) $$('a[href^="#"]').forEach(a => a.addEventListener("click", () => {
+    const target = document.getElementById(a.getAttribute("href").slice(1)); if (!target) return;
+    const title = $(".section-title", target); if (!title) return;
+    const parts = [title, $(".bar-t", title)].filter(Boolean);
+    const play = () => { parts.forEach(t => { t.classList.add("snap", "armed"); t.classList.remove("in"); }); void title.offsetWidth; parts.forEach(t => t.classList.remove("snap")); requestAnimationFrame(() => requestAnimationFrame(() => parts.forEach(t => t.classList.add("in")))); };
+    if ("onscrollend" in window) addEventListener("scrollend", play, { once: true }); else setTimeout(play, 700);
+  }));
+}
+
+/* ——— hero: the food drifts apart and the page rises over it ——— */
+function setupHero() {
+  const hero = $(".hero"), curtain = $(".curtain"), bar = $(".bar");
+  if (!hero || !curtain) return;
+  const root = document.documentElement;
+  let raf = 0, under = false;
+  const fit = () => {
+    root.style.setProperty("--bar-h", (bar ? bar.offsetHeight : 0) + "px");
+    // a hero taller than the screen pins by its bottom edge, so all of it is seen before the page covers it
+    if (MOTION) hero.style.top = Math.min(0, innerHeight - hero.offsetHeight) + "px";
+  };
+  const tick = () => {
+    raf = 0;
+    const top = curtain.getBoundingClientRect().top, h = Math.min(hero.offsetHeight, innerHeight) || 1;
+    const p = Math.min(1, Math.max(0, 1 - top / h));
+    hero.style.setProperty("--p", MOTION ? p.toFixed(4) : 0);
+    hero.classList.toggle("covered", top <= 0);
+    if ((p > .5) !== under) { under = p > .5; hero.classList.toggle("under", under); fabUpdate(); }
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  fit(); tick();
+  addEventListener("scroll", ask, { passive: true });
+  addEventListener("resize", () => { fit(); ask(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fit(); ask(); });
+}
+
+/* ——— boot ——— */
+document.documentElement.lang = "es-PR";
+renderContent();
+renderStatus();
+setInterval(renderStatus, 60000);
+setupCopy();
+setupCall();
+setupFab();
+setupMotion();
+setupHero();
+</script>
+</body>
+</html>

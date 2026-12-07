@@ -1,0 +1,25 @@
+MAMBAS SHACK · PÁGINA WEB LISTA PARA SUBIR
+==========================================
+
+Qué hay en esta carpeta
+- index.html .............. la página completa (menú, locales, horario en vivo)
+- img/ .................... fotos y logo de Sipi Soda Co.
+- favicon.svg, apple-touch-icon.png ... el ícono de la pestaña y del celular
+- og-image.jpg ............ la imagen que sale al compartir el enlace (WhatsApp, Facebook)
+- robots.txt, llms.txt .... para Google y los asistentes de IA
+
+Cómo publicarla en Cloudflare Pages
+1. En Cloudflare: Workers & Pages > Create > Pages > "Upload assets" (subir archivos).
+2. Nombre del proyecto: mambas-shack. Arrastra TODO el contenido de esta carpeta
+   (no la carpeta en sí) y pulsa Deploy. Queda en https://mambas-shack.pages.dev
+3. Para usar un dominio propio: en el proyecto, Custom domains > Set up a custom domain.
+4. Abre la página en el celular y revisa que se vea el menú y el sello de abierto/cerrado.
+
+No necesita base de datos, PHP ni nada instalado: son archivos estáticos.
+
+Antes de publicar con el dominio final
+- Hay que poner el dominio en la página (enlace canónico, sitemap y la imagen para compartir).
+  Eso se hace en un minuto cuando se sepa el dominio.
+
+Para cambiar precios, horario o teléfonos
+- Todo está en index.html, en el bloque "const CONTENT" dentro del <script>.
