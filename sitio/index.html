@@ -384,6 +384,20 @@ svg { flex-shrink: 0; }
 .fab.hide { transform: translateY(140%); opacity: 0; pointer-events: none; }
 @media (min-width: 820px) { .fab { display: none; } }
 
+/* ——— LOADER: the name breaks into bars, the bars into a row of shapes, the row into a turning ring, and the logo lands.
+   Once per visit; skipped with reduced motion; hides itself after 6 s even if the script never runs. ——— */
+.loader { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--red); color: var(--cream); cursor: pointer;
+  animation: ld-fallback .4s linear 6s forwards; }
+@keyframes ld-fallback { to { opacity: 0; visibility: hidden; } }
+.no-loader .loader { display: none; }
+html.loading { overflow: hidden; }
+.ld-stage { position: relative; width: 0; height: 0; }
+.ld-word { position: absolute; left: 0; top: 0; translate: -50% -50%; margin: 0; display: flex; white-space: nowrap;
+  font: 700 clamp(72px, 24vw, 200px)/1 var(--f-poster); text-transform: uppercase; letter-spacing: .01em; }
+.ld-word span { display: inline-block; opacity: 0; }
+.ld-atom { position: absolute; left: 0; top: 0; width: 0; height: 0; background: currentColor; opacity: 0; }
+.ld-logo { position: absolute; left: 0; top: 0; opacity: 0; }
+
 /* ——— MOTION: ink pressed onto paper. One curve, short rises, masks that open, lines that draw.
    Hidden states exist only on elements the script armed because they started off-screen. ——— */
 .split .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .14em 0 .16em; margin: -.14em 0 -.16em; }
@@ -504,6 +518,18 @@ svg { flex-shrink: 0; }
     </symbol>
   </defs>
 </svg>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-stage">
+    <p class="ld-word"><span>M</span><span>A</span><span>M</span><span>B</span><span>A</span><span>S</span></p>
+    <svg class="ld-logo" viewBox="0 0 661 398"><use href="#logo"/></svg>
+  </div>
+</div>
+<script>
+(function () { var d = document.documentElement, seen = false;
+  try { seen = sessionStorage.getItem("mambas-intro") === "1"; } catch (e) {}
+  if (seen || matchMedia("(prefers-reduced-motion: reduce)").matches || !d.animate) d.classList.add("no-loader"); else d.classList.add("loading"); })();
+</script>
 
 <header class="wrap bar">
   <a class="logo-link bar-mark" href="#top" aria-label="Mambas Shack, inicio"><svg class="logo-svg" aria-hidden="true"><use href="#logo"/></svg></a>
@@ -1142,8 +1168,81 @@ function setupHero() {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fit(); ask(); });
 }
 
+/* ——— loader ——— */
+function runLoader() {
+  const L = $("#loader"), root = document.documentElement;
+  if (!L) return;
+  if (root.classList.contains("no-loader")) { L.remove(); return; }
+  L.style.animation = "none"; // the script is in charge now; the CSS fallback stays only for when it never runs
+  const stage = $(".ld-stage", L), word = $(".ld-word", L), letters = $$("span", word), logo = $(".ld-logo", L);
+  const atoms = Array.from({ length: 12 }, () => stage.appendChild(document.createElement("i")));
+  atoms.forEach(a => a.className = "ld-atom");
+  let done = false, loaded = document.readyState === "complete";
+  addEventListener("load", () => { loaded = true; }, { once: true });
+  const t0 = performance.now();
+  const finish = () => {
+    if (done) return; done = true;
+    try { sessionStorage.setItem("mambas-intro", "1"); } catch (e) {}
+    const out = L.animate([{ transform: "translateY(0)" }, { transform: "translateY(-100%)" }], { duration: 700, easing: "cubic-bezier(.7,0,.2,1)", fill: "forwards" });
+    stage.animate([{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(-40px)" }], { duration: 450, easing: "ease-in", fill: "forwards" });
+    out.onfinish = () => { L.remove(); root.classList.remove("loading"); };
+  };
+  // leave after the logo lands and the page has loaded (never later than 4.6 s); a tap or key skips it
+  const tryExit = () => { const t = performance.now() - t0; if (t >= 3000 && (loaded || t >= 4600)) finish(); else if (!done) setTimeout(tryExit, 100); };
+  L.addEventListener("click", finish); addEventListener("keydown", finish, { once: true });
+
+  const go = () => {
+    const sr = stage.getBoundingClientRect(), fs = parseFloat(getComputedStyle(word).fontSize);
+    const D = 4900, at = ms => Math.min(1, ms / D), E = "cubic-bezier(.23,1,.32,1)";
+    // 1. the name rises in, letter by letter
+    letters.forEach((l, i) => l.animate([
+      { opacity: 0, transform: "translateY(55%) scale(1, 1)", offset: 0, easing: E },
+      { opacity: 0, transform: "translateY(55%) scale(1, 1)", offset: at(i * 55), easing: E },
+      { opacity: 1, transform: "translateY(0) scale(1, 1)", offset: at(i * 55 + 480), easing: E },
+      { opacity: 1, transform: "translateY(0) scale(1, 1)", offset: at(950 + i * 30), easing: "cubic-bezier(.65,0,.35,1)" },
+      { opacity: 0, transform: "translateY(0) scale(.12, .9)", offset: at(1150 + i * 30) },
+      { opacity: 0, transform: "translateY(0) scale(.12, .9)", offset: 1 }], { duration: D, fill: "forwards" }));
+    // geometry: letter bars, the row, the ring beside the logo
+    const bars = letters.map((l, i) => { const r = l.getBoundingClientRect();
+      return { x: r.left + r.width / 2 - sr.left, y: r.top + r.height / 2 - sr.top, w: fs * .15, h: fs * .7 * [1, .72, 1.08, .6, .9, .8][i] }; });
+    const rowW = word.getBoundingClientRect().width * .92, g = rowW / 11, u = g * .74;
+    const shape = [0, 0, 0, 1, 1, 0, 1, 1, 1, 0, 1, 0]; // 0 square, 1 circle
+    const lh = Math.min(150, Math.max(76, innerWidth * .2)), lw = lh * 661 / 398, R = lh * .44, gap = lh * .24;
+    const T = 2 * R + gap + lw, cx = -T / 2 + R;
+    logo.style.width = lw + "px"; logo.style.height = lh + "px";
+    const size = [1, .95, .9, .82, .75, .68, .6, .54, .48, .42, .38, .34];
+    const box = (x, y, w, h, r, o, extra = {}) => ({ transform: `translate(${(x - w / 2).toFixed(1)}px, ${(y - h / 2).toFixed(1)}px)`, width: w + "px", height: h + "px", borderRadius: r + "px", opacity: o, ...extra });
+    const ringAt = (slot, turn) => { const a = (-90 + slot * 30 + turn) * Math.PI / 180, d = R * .42 * size[slot];
+      return [cx + Math.cos(a) * R, Math.sin(a) * R, d, shape[slot] ? d / 2 : d * .12]; };
+    atoms.forEach((el, k) => {
+      const slot = k < 6 ? k * 2 : (k - 6) * 2 + 1, rx = (slot - 5.5) * g, rr = shape[slot] ? u / 2 : u * .1, kf = [];
+      if (k < 6) { const b = bars[k];
+        kf.push(box(b.x, b.y, b.w, b.h * .2, b.w / 2, 0, { offset: 0 }), box(b.x, b.y, b.w, b.h * .2, b.w / 2, 0, { offset: at(1000 + k * 30) }),
+                box(b.x, b.y, b.w, b.h, b.w / 2, 1, { offset: at(1220 + k * 30) }), box(b.x, b.y, b.w, b.h, b.w / 2, 1, { offset: at(1420) }));
+      } else kf.push(box(rx, 0, 0, 0, 0, 0, { offset: 0 }), box(rx, 0, 0, 0, 0, 0, { offset: at(1480) }));
+      kf.push(box(rx, 0, u, u, rr, 1, { offset: at(1700) }), box(rx, 0, u, u, rr, 1, { offset: at(1820) }));
+      // into the ring, then it keeps turning until the loader leaves
+      const steps = 16, from = 2180, spin = 330;
+      for (let s = 0; s <= steps; s++) { const [x, y, d, r] = ringAt(slot, spin * s / steps);
+        kf.push(box(x, y, d, d, r, 1, { offset: at(from + (D - from) * s / steps) })); }
+      kf.forEach((f, i) => { f.easing = f.offset >= at(from) ? "linear" : "cubic-bezier(.65,0,.25,1)"; });
+      el.animate(kf, { duration: D, fill: "forwards" });
+    });
+    // 4. the logo slides out from behind the ring
+    const lx = -T / 2 + 2 * R + gap;
+    logo.animate([
+      { opacity: 0, transform: `translate(${lx - 18}px, ${-lh / 2}px)`, clipPath: "inset(0 100% 0 0)" },
+      { opacity: 1, transform: `translate(${lx}px, ${-lh / 2}px)`, clipPath: "inset(0 0 0 0)" }],
+      { duration: 640, delay: 2260, easing: "cubic-bezier(.23,1,.32,1)", fill: "both" });
+    setTimeout(tryExit, 3000);
+  };
+  const font = document.fonts && document.fonts.load ? Promise.race([document.fonts.load("700 100px Oswald"), new Promise(r => setTimeout(r, 700))]) : Promise.resolve();
+  font.then(() => { try { go(); } catch (e) { console.error(e); finish(); } });
+}
+
 /* ——— boot ——— */
 document.documentElement.lang = "es-PR";
+runLoader();
 renderContent();
 renderStatus();
 setInterval(renderStatus, 60000);
