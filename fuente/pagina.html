@@ -124,8 +124,8 @@ svg { flex-shrink: 0; }
 .fl { position: absolute; z-index: 2; margin: 0; pointer-events: none;
   translate: calc(var(--p) * var(--dx)) calc(var(--p) * var(--dy)); rotate: calc(var(--p) * var(--dr)); }
 .fl img { display: block; width: 100%; height: auto; }
-.fl-a { --dx: -18vw; --dy: -10vh; --dr: -10deg; width: clamp(190px, 50vw, 420px); top: 6px; left: -4vw; }
-.fl-b { --dx: 18vw; --dy: 8vh; --dr: 10deg; width: clamp(190px, 50vw, 420px); bottom: 10px; right: -4vw; }
+.fl-a { --dx: -18vw; --dy: -10vh; --dr: -10deg; width: clamp(170px, 46vw, 420px); top: 6px; left: 8px; }
+.fl-b { --dx: 18vw; --dy: 8vh; --dr: 10deg; width: clamp(170px, 46vw, 420px); bottom: 10px; right: 8px; }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
 .motion .fl img { animation: float 6s ease-in-out infinite; }
 .motion .fl-b img { animation-delay: -3s; }
