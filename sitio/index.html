@@ -147,6 +147,23 @@ svg { flex-shrink: 0; }
 .hero .stamp:nth-child(1) { top: 0; left: 0; right: auto; transform: rotate(-10deg); }
 .hero .stamp:nth-child(2) { top: auto; bottom: 0; right: 0; transform: rotate(8deg); }
 @media (hover: hover) and (pointer: fine) { .hero .stamp:hover { transform: rotate(0deg) scale(1.04); z-index: 5; } }
+/* phones and tablets: the whole hero, both sandwiches included, fits the screen the visitor opens on (browser bars and all) */
+@media (max-width: 899px) {
+  .hero-stage { min-height: max(480px, calc(100svh - var(--bar-h, 88px))); padding-block: var(--top-zone) var(--bot-zone);
+    --food: clamp(124px, min(40vw, 23svh), 300px); --stamp: clamp(108px, min(30vw, calc(var(--food) * .8)), 150px);
+    --top-zone: calc(max(var(--food) * .69, var(--stamp)) + 16px); --bot-zone: calc(max(var(--food) * .665, var(--stamp)) + 14px); }
+  .fl-a, .fl-b { width: var(--food); }
+  .fl-a { top: 8px; }
+  .fl-b { bottom: 8px; }
+  /* the two badges split to opposite corners: Trujillo Alto beside the burger, Hato Rey beside the chicken */
+  .stamps { --s: var(--stamp); inset: 8px; width: auto; height: auto; pointer-events: none; }
+  .hero .stamp { pointer-events: auto; }
+  .hero .stamp:nth-child(1) { top: 0; right: 0; left: auto; bottom: auto; }
+  .hero .stamp:nth-child(2) { top: auto; bottom: 0; left: 0; right: auto; }
+  .hero-center { gap: clamp(9px, 1.6svh, 20px); }
+  .hero h1 { font-size: clamp(2.3rem, min(15vw, 7svh), 6.5rem); }
+  .hero-intro { font-size: clamp(.94rem, 2.3svh, 1.125rem); max-width: 34ch; }
+}
 @media (min-width: 900px) {
   .hero-stage { padding-block: clamp(40px, 7vh, 88px) clamp(48px, 8vh, 96px); }
   .hero h1 { font-size: min(9.4vw, 10.5rem); }
