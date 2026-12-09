@@ -151,9 +151,11 @@ svg { flex-shrink: 0; }
 @media (max-width: 899px) {
   .hero-stage { min-height: max(480px, calc(100svh - var(--bar-h, 88px))); padding-block: var(--top-zone) var(--bot-zone);
     --food: clamp(124px, min(40vw, 23svh), 300px); --stamp: clamp(108px, min(30vw, calc(var(--food) * .8)), 150px);
-    --top-zone: calc(max(var(--food) * .69, var(--stamp)) + 16px); --bot-zone: calc(max(var(--food) * .665, var(--stamp)) + 14px); }
+    --top-zone: calc(max(var(--food) * .69 + 14px, var(--stamp)) + 16px); --bot-zone: calc(max(var(--food) * .665, var(--stamp)) + 14px); }
   .fl-a, .fl-b { width: var(--food); }
-  .fl-a { top: 8px; }
+  .fl-a { top: 22px; }
+  @keyframes float-sm { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  .motion .fl img { animation-name: float-sm; }
   .fl-b { bottom: 8px; }
   /* the two badges split to opposite corners: Trujillo Alto beside the burger, Hato Rey beside the chicken */
   .stamps { --s: var(--stamp); inset: 8px; width: auto; height: auto; pointer-events: none; }
@@ -682,7 +684,7 @@ const CONTENT = {
   ],
   /* anatomía: "tip" = punta de la flecha, en % de la foto (x, y). "side" = lado de la etiqueta. "y" = altura de la etiqueta en % del cuadro. */
   anatomy: [
-    { label: "Pan", text: "Suave y dorado, arriba y abajo.", side: "right", y: 10, tip: [82, 17] },
+    { label: "Pan", text: "Suavecito y dorado.", side: "right", y: 10, tip: [82, 17] },
     { label: "Salsa y pepinillo", text: "La salsa de la casa, sobre el pepinillo.", side: "right", y: 38, tip: [64, 41] },
     { label: "Queso americano", text: "Derretido sobre la carne.", side: "right", y: 68, tip: [63, 74] },
     { label: "Cebolla", text: "Encima de la carne.", side: "left", y: 28, tip: [28, 46] },
@@ -690,10 +692,10 @@ const CONTENT = {
   ],
   /* anatomía del chicken burger: mismas reglas */
   chickenAnatomy: [
-    { label: "Pan", text: "Suave y dorado, arriba y abajo.", side: "right", y: 12, tip: [86, 24] },
-    { label: "Repollo y salsa mamba", text: "Fresco, cremoso y encima de todo.", side: "right", y: 46, tip: [80, 50] },
-    { label: "Tenders fritos", text: "Pollo frito, bien crujiente.", side: "left", y: 40, tip: [5, 62] },
-    { label: "Queso cheddar", text: "En el Bacon Cheddar y el Spicy Bacon Cheddar.", side: "left", y: 74, tip: [30, 76] }
+    { label: "Pan", text: "Suavecito y dorado.", side: "right", y: 12, tip: [86, 24] },
+    { label: "Repollo y salsa mamba", text: "Fresco, cremoso y encima de todo.", side: "left", y: 30, tip: [24, 46] },
+    { label: "Tenders fritos", text: "Pollo frito, bien crujiente.", side: "right", y: 62, tip: [96, 62] },
+    { label: "Queso cheddar", text: "Derretido en sus tenders.", side: "left", y: 74, tip: [30, 76] }
   ]
 };
 /* ——————————————————————————————————————————————— fin de EDITA AQUÍ */
@@ -930,7 +932,7 @@ function renderAnatomy(block, a) {
   $$(".anat-label", fig).forEach(n => n.remove());
   // phones: one row above the burger and one below; each row ordered left to right by where its arrow points, so no arrow crosses a label
   const rows = { top: [], bottom: [] };
-  a.labels.forEach((c, i) => rows[c.tip[1] <= 50 ? "top" : "bottom"].push(i));
+  a.labels.forEach((c, i) => rows[c.tip[1] < 50 ? "top" : "bottom"].push(i));
   const place = {};
   for (const [r, list] of Object.entries(rows)) {
     list.sort((x, y) => a.labels[x].tip[0] - a.labels[y].tip[0]);
