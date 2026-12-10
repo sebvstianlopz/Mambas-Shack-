@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es-PR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página no encontrada · Mambas Shack</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#DF1921">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Oswald"; font-weight: 500 700; font-display: swap; src: url(/fonts/oswald.woff2) format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 400 800; font-display: swap; src: url(/fonts/archivo.woff2) format("woff2"); }
+:root { color-scheme: light; --red: #DF1921; --cream: #FDF9EE; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 32px 16px; background: var(--cream); color: var(--red);
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; text-align: center; }
+main { display: grid; justify-items: center; gap: 20px; max-width: 34rem; }
+.logo { width: 132px; color: var(--red); }
+.logo svg { display: block; width: 100%; height: auto; }
+h1 { margin: 0; font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 700; text-transform: uppercase; line-height: .9; font-size: clamp(3rem, 14vw, 6rem); }
+p { margin: 0; font-size: 1.0625rem; line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+a.pill { display: inline-flex; align-items: center; min-height: 48px; padding: .75rem 1.35rem; border: 1.5px solid var(--red); border-radius: 999px;
+  color: var(--red); text-decoration: none; font-weight: 700; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
+a.pill.solid { background: var(--red); color: var(--cream); }
+a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="/" aria-label="Mambas Shack, inicio">{{LOGO}}</a>
+  <h1>Esta página no existe</h1>
+  <p>Puede que el enlace esté mal escrito o que la página se haya movido. El menú, el horario y los locales están en la página principal.</p>
+  <div class="actions">
+    <a class="pill solid" href="/#menu">Ver el menú</a>
+    <a class="pill" href="/#visitanos">Visítanos</a>
+  </div>
+</main>
+</body>
+</html>

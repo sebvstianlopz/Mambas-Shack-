@@ -1,20 +1,72 @@
+// Finishes sitio/ after tools/build.py (needs Playwright):
+//  1. writes the menu, locations, hours and structured data into index.html, so they are there without JavaScript
+//  2. writes _headers (security headers for Cloudflare Pages, with the hash of the page's script)
+//  3. makes the share image (og-image.jpg) and the phone icon (apple-touch-icon.png)
 const { chromium } = require('playwright');
-const O = require('path').join(__dirname, '..', 'sitio') + '/';
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const O = path.join(__dirname, '..', 'sitio') + '/';
+const SCRIPT = /<script>([\s\S]*?)<\/script>/;  // the page's one inline script (the structured data is type="application/ld+json")
+
 (async () => {
   const b = await chromium.launch();
   const errs = [];
-  // share image: the hero at 1200x630
-  const p = await b.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce' });
+  const html = fs.readFileSync(O + 'index.html', 'utf8');
+  const script = html.match(SCRIPT)[1];
+
+  // 1. render the content once (no clock, no motion), then put the original script back
+  const boot = script.slice(script.lastIndexOf('/* ——— boot ——— */'));
+  const contentOnly = script.replace(boot, '/* ——— boot ——— */\ndocument.documentElement.lang = "es-PR";\nrenderContent();\nsetupCall();\n');
+  const p = await b.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   p.on('pageerror', e => errs.push(e.message));
-  await p.goto('file://' + O + 'index.html'); await p.waitForTimeout(1500);
-  await p.evaluate(() => { const st = document.querySelector('#status'); if (st) st.style.visibility = 'hidden'; scrollTo(0, 0); });
-  await p.screenshot({ path: O + 'og-image.jpg', type: 'jpeg', quality: 86 });
+  const tmp = O + '.prerender.html';
+  fs.writeFileSync(tmp, html.replace(script, () => contentOnly));
+  await p.goto('file://' + tmp); await p.waitForTimeout(800);
+  fs.unlinkSync(tmp);
+  const rendered = await p.evaluate(() => {
+    document.querySelectorAll('.anat-arrows').forEach(s => { s.textContent = ''; s.removeAttribute('viewBox'); });  // arrows are measured live
+    document.querySelectorAll('.anat-label').forEach(l => { l.style.removeProperty('left'); l.style.removeProperty('top'); });
+    return '<!doctype html>\n' + document.documentElement.outerHTML + '\n';
+  });
   await p.close();
+  const out = rendered.replace(SCRIPT, () => '<script>' + script + '</script>');
+  for (const must of ['id="dishes"><li', 'id="locs"><article', 'class="ph-item"', 'id="ld-restaurant"']) if (!out.includes(must)) errs.push('prerender missing ' + must);
+  if (out.match(SCRIPT)[1] !== script) errs.push('script changed during prerender');
+  fs.writeFileSync(O + 'index.html', out);
+
+  // 2. security headers; the script hash must match the inline script exactly
+  const hash = crypto.createHash('sha256').update(script, 'utf8').digest('base64');
+  const csp = ["default-src 'self'", `script-src 'self' 'sha256-${hash}' https://static.cloudflareinsights.com`,
+    "style-src 'self' 'unsafe-inline'", "img-src 'self' data:", "font-src 'self'", "connect-src 'self' https://cloudflareinsights.com",
+    "base-uri 'self'", "form-action 'none'", "frame-ancestors 'none'", "object-src 'none'", 'upgrade-insecure-requests'].join('; ');
+  fs.writeFileSync(O + '_headers', [
+    '/*',
+    `  Content-Security-Policy: ${csp}`,
+    '  X-Content-Type-Options: nosniff',
+    '  X-Frame-Options: DENY',
+    '  Referrer-Policy: strict-origin-when-cross-origin',
+    '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+    '  Strict-Transport-Security: max-age=31536000',
+    '',
+    '/fonts/*',
+    '  Cache-Control: public, max-age=31536000, immutable',
+    '',
+    '/img/*',
+    '  Cache-Control: public, max-age=604800',
+    ''].join('\n'));
+
+  // 3. share image: the hero at 1200x630, without the open/closed badges (they would freeze one moment)
+  const q = await b.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce' });
+  q.on('pageerror', e => errs.push(e.message));
+  await q.goto('file://' + O + 'index.html'); await q.waitForTimeout(1500);
+  await q.evaluate(() => { const st = document.querySelector('#status'); if (st) st.style.display = 'none'; scrollTo(0, 0); });
+  await q.screenshot({ path: O + 'og-image.jpg', type: 'jpeg', quality: 86 });
+  await q.close();
   // apple touch icon from the favicon
-  const q = await b.newPage({ viewport: { width: 180, height: 180 } });
-  const svg = require('fs').readFileSync(O + 'favicon.svg', 'utf8').replace('<svg ', '<svg width="180" height="180" ').replace('rx="12"', 'rx="0"');
-  await q.setContent('<html><body style="margin:0">' + svg + '</body></html>');
-  await q.waitForTimeout(300); await q.screenshot({ path: O + 'apple-touch-icon.png' });
+  const r = await b.newPage({ viewport: { width: 180, height: 180 } });
+  const svg = fs.readFileSync(O + 'favicon.svg', 'utf8').replace('<svg ', '<svg width="180" height="180" ').replace('rx="12"', 'rx="0"');
+  await r.setContent('<html><body style="margin:0">' + svg + '</body></html>');
+  await r.waitForTimeout(300); await r.screenshot({ path: O + 'apple-touch-icon.png' });
   await b.close();
-  console.log('errors', errs);
+  console.log(errs.length ? 'errors: ' + errs.join(' | ') : 'ok: prerendered, _headers, og-image.jpg, apple-touch-icon.png');
+  if (errs.length) process.exitCode = 1;
 })();

@@ -1,16 +1,20 @@
 MAMBAS SHACK · PÁGINA WEB LISTA PARA SUBIR
 ==========================================
 
-Qué hay en esta carpeta
-- index.html .............. la página completa (menú, locales, horario en vivo)
-- img/ .................... fotos y logo de Sipi Soda Co.
-- favicon.svg, apple-touch-icon.png ... el ícono de la pestaña y del celular
-- og-image.jpg ............ la imagen que sale al compartir el enlace (WhatsApp, Facebook)
-- robots.txt, llms.txt .... para Google y los asistentes de IA
+Qué hay aquí
+- sitio/ ................... la página completa. ESTO es lo que se sube.
+    index.html ............. la página (menú, locales, horario en vivo)
+    img/ ................... fotos y logos
+    fonts/ ................. las letras de la página
+    404.html ............... la página de "no existe" para enlaces malos
+    _headers ............... ajustes de seguridad para Cloudflare (no lo borres)
+    favicon.svg, apple-touch-icon.png ... el ícono de la pestaña y del celular
+    og-image.jpg ........... la imagen que sale al compartir el enlace (WhatsApp, Facebook)
+    robots.txt, llms.txt ... para Google y los asistentes de IA
 
 Cómo publicarla en Cloudflare Pages
 1. En Cloudflare: Workers & Pages > Create > Pages > "Upload assets" (subir archivos).
-2. Nombre del proyecto: mambas-shack. Arrastra TODO el contenido de esta carpeta
+2. Nombre del proyecto: mambas-shack. Arrastra TODO el contenido de la carpeta sitio
    (no la carpeta en sí) y pulsa Deploy. Queda en https://mambas-shack.pages.dev
 3. Para usar un dominio propio: en el proyecto, Custom domains > Set up a custom domain.
 4. Abre la página en el celular y revisa que se vea el menú y el sello de abierto/cerrado.
@@ -23,3 +27,5 @@ Antes de publicar con el dominio final
 
 Para cambiar precios, horario o teléfonos
 - Todo está en index.html, en el bloque "const CONTENT" dentro del <script>.
+  Después de un cambio hay que volver a generar la página (y su archivo _headers);
+  si se edita a mano sin regenerar, la página se bloquea sola por seguridad.

@@ -1,4 +1,4 @@
-<title>Mambas Shack</title>
+<title>Mambas Shack · Cheeseburgers y batidas en Trujillo Alto y Hato Rey</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Mambas Shack — cheeseburgers y batidas en Trujillo Alto y Hato Rey, Puerto Rico. Menú completo con precios, horarios, teléfonos y cómo llegar.">
 <meta property="og:title" content="Mambas Shack · Cheeseburgers y batidas">
@@ -45,6 +45,9 @@ input, textarea { caret-color: var(--red); }
 a { color: inherit; text-decoration-thickness: var(--line); text-underline-offset: .22em; }
 img { max-width: 100%; display: block; }
 svg { flex-shrink: 0; }
+.skip { position: absolute; z-index: 60; left: var(--gutter-l); top: -200px; padding: .7rem 1.1rem; border-radius: 999px; background: var(--red); color: var(--cream); font-weight: 700; text-decoration: none; }
+.skip:focus { top: 12px; }
+main:focus { outline: none; }
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 .wrap { width: 100%; max-width: calc(var(--max) + 32px); margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
@@ -94,7 +97,7 @@ svg { flex-shrink: 0; }
 .logo-svg { display: block; width: 100%; height: auto; aspect-ratio: 661 / 398; }
 .bar-mark { width: clamp(84px, 22vw, 112px); }
 .bar nav { display: none; gap: 1.75rem; }
-.bar nav a { text-decoration: none; }
+.bar nav a { text-decoration: none; display: inline-block; padding: .6rem .35rem; margin: -.6rem -.35rem; }
 @media (hover: hover) { .bar nav a:hover { text-decoration: underline; } }
 @media (min-width: 760px) { .bar nav { display: flex; } }
 
@@ -133,7 +136,9 @@ svg { flex-shrink: 0; }
 
 .stamps { position: absolute; z-index: 4; top: 12px; right: 8px; width: calc(var(--s) * 1.86); height: calc(var(--s) * 1.3); --s: clamp(118px, 31vw, 156px); opacity: calc(1 - var(--p) * 1.15); }
 .hero .stamp { --s: inherit; width: var(--s); height: var(--s); padding: calc(var(--s) * .15); }
-@media (max-width: 899px) { .hero .stamp-detail { font-size: .56rem; letter-spacing: .03em; } .hero .stamp-word { font-size: 1.05rem; } }
+@media (max-width: 899px) { .hero .stamp { padding: calc(var(--s) * .1); gap: 1px; } .hero .stamp-detail { font-size: .625rem; letter-spacing: 0; line-height: 1.1; } .hero .stamp-word { font-size: min(1.05rem, calc(var(--s) * .15)); line-height: .9; } }
+/* small phone badges: the ring already names the location, so the center keeps just the state and the time */
+@media (max-width: 599px) { .hero .stamp-loc { display: none; } .hero .stamp svg text { font-size: 15.5px; letter-spacing: 1.6px; } }
 .hero .stamp:nth-child(1) { top: 0; left: 0; right: auto; transform: rotate(-10deg); }
 .hero .stamp:nth-child(2) { top: auto; bottom: 0; right: 0; transform: rotate(8deg); }
 @media (hover: hover) and (pointer: fine) { .hero .stamp:hover { transform: rotate(0deg) scale(1.04); z-index: 5; } }
@@ -156,12 +161,29 @@ svg { flex-shrink: 0; }
   .hero h1 { font-size: clamp(2.3rem, min(15vw, 7svh), 6.5rem); }
   .hero-intro { font-size: clamp(.94rem, 2.3svh, 1.125rem); max-width: 34ch; }
 }
+/* short phones (small screens, or browser bars taking room): tighter zones and a smaller title so the whole hero still fits */
+@media (max-width: 899px) and (max-height: 640px) {
+  .hero-stage { min-height: calc(100svh - var(--bar-h, 88px));
+    --food: clamp(100px, min(40vw, 21svh), 300px); --stamp: clamp(100px, min(30vw, calc(var(--food) * .9)), 150px);
+    --top-zone: calc(max(var(--food) * .69 + 10px, var(--stamp)) + 8px); --bot-zone: calc(max(var(--food) * .665, var(--stamp)) + 6px); }
+  .hero-center { gap: 6px; }
+  .hero h1 { font-size: clamp(1.9rem, min(13vw, 5.9svh), 6.5rem); }
+  .hero-intro { font-size: .875rem; line-height: 1.4; }
+  .hero-labels > span:not([id]) { display: none; }
+}
 @media (min-width: 900px) {
   .hero-stage { padding-block: clamp(40px, 7vh, 88px) clamp(48px, 8vh, 96px); }
   .hero h1 { font-size: min(9.4vw, 10.5rem); }
   .fl-a { width: clamp(240px, 26vw, 430px); top: 5%; left: 1.5vw; }
   .fl-b { width: clamp(240px, 26vw, 430px); bottom: 5%; right: 1.5vw; }
-  .stamps { top: 7%; right: 4%; }
+  /* the two badges stack down the right edge without touching; their text scales with them */
+  .stamps { top: 7%; right: 4%; --s: clamp(120px, min(31vw, 19vh), 156px); width: calc(var(--s) * 1.25); height: calc(var(--s) * 2.12); }
+  .hero .stamp-word { font-size: calc(var(--s) * .16); }
+  .hero .stamp-detail { font-size: max(10px, calc(var(--s) * .074)); }
+}
+/* wide but short screens (laptops): side by side instead, clear of the chicken below */
+@media (min-width: 1200px) and (max-height: 760px) {
+  .stamps { --s: 140px; width: calc(var(--s) * 2.1); height: calc(var(--s) * 1.3); }
 }
 
 /* the rest of the page: an opaque sheet that rises over the hero */
@@ -215,8 +237,8 @@ svg { flex-shrink: 0; }
 @media (min-width: 900px) {
   .anat { display: block; aspect-ratio: 16 / 9; }
   .anat-photo { position: absolute; left: 21%; top: 5%; width: 58%; margin: 0; }
-  .anat-label { position: absolute; width: 18%; grid-column: auto !important; }
-  .anat-label .micro { white-space: nowrap; }
+  .anat-label { position: absolute; width: 18%; grid-column: auto !important; left: var(--x); top: var(--y); }
+  .anat-label .micro { text-wrap: balance; }
   .anat-label p { font-size: .95rem; }
   .anat-label[data-side="left"] { text-align: right; transform: translate(-100%, -50%); }
   .anat-label[data-side="right"] { transform: translate(0, -50%); }
@@ -301,8 +323,8 @@ svg { flex-shrink: 0; }
 .syrup-logo { display: inline-block; height: 3.1em; width: auto; vertical-align: middle; margin: .15em 0 -.5em .1em; } /* top margin keeps the straw clear of the line above when the sentence wraps */
 .flavors .sl { font-weight: 400; padding-inline: .16em; }
 .also-grid { display: grid; gap: 36px 44px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); margin-top: 8px; }
-.grp h4 { margin: 0; font-family: var(--f-head); font-weight: 700; text-transform: uppercase; letter-spacing: .01em; font-size: 1.6rem; line-height: 1.5; }
-.grp h4 span { color: var(--red); padding: .06em .3em .02em; background: linear-gradient(var(--cream), var(--cream)) no-repeat left center / 100% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.grp h3 { margin: 0; font-family: var(--f-head); font-weight: 700; text-transform: uppercase; letter-spacing: .01em; font-size: 1.6rem; line-height: 1.5; }
+.grp h3 span { color: var(--red); padding: .06em .3em .02em; background: linear-gradient(var(--cream), var(--cream)) no-repeat left center / 100% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .grp .grp-desc { margin: 6px 0 0; }
 .grp ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 9px; }
 .grp li { display: flex; align-items: baseline; gap: 8px; }
@@ -334,7 +356,7 @@ svg { flex-shrink: 0; }
 .hours th, .hours td { padding: .6rem .75rem; border-top: 1px solid var(--red); text-align: left; font-weight: 400; }
 .hours tr:last-child th, .hours tr:last-child td { border-bottom: 1px solid var(--red); }
 .hours th { font-family: var(--f-body); font-weight: 600; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; width: 42%; padding-left: 0; }
-.hours td { text-align: right; padding-right: 0; }
+.hours td { text-align: right; padding-right: 0; white-space: nowrap; }
 .hours tr.today th, .hours tr.today td { background: linear-gradient(var(--red), var(--red)) no-repeat left center / 100% 100%; color: var(--cream); font-weight: 700; }
 .hours tr.today th { padding-left: .75rem; border-radius: 999px 0 0 999px; }
 .hours tr.today td { padding-right: .75rem; border-radius: 0 999px 999px 0; }
@@ -387,10 +409,10 @@ svg { flex-shrink: 0; }
   position: fixed; z-index: 20; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
   background: var(--cream); color: var(--red); border: 2px solid var(--red); text-decoration: none;
-  transition: transform .35s var(--ease-out), opacity .3s;
+  transition: transform .35s var(--ease-out), opacity .3s, visibility 0s;
 }
 .fab svg { width: 28px; height: 28px; }
-.fab.hide { transform: translateY(140%); opacity: 0; pointer-events: none; }
+.fab.hide { transform: translateY(140%); opacity: 0; pointer-events: none; visibility: hidden; transition: transform .35s var(--ease-out), opacity .3s, visibility 0s linear .35s; }
 @media (min-width: 820px) { .fab { display: none; } }
 
 /* ——— MOTION: ink pressed onto paper. One curve, short rises, masks that open, lines that draw.
@@ -512,19 +534,20 @@ svg { flex-shrink: 0; }
   </defs>
 </svg>
 
+<a class="skip" href="#top">Saltar al contenido</a>
 <header class="wrap bar">
   <a class="logo-link bar-mark" href="#top" aria-label="Mambas Shack, inicio"><svg class="logo-svg" aria-hidden="true"><use href="#logo"/></svg></a>
   <nav class="micro" aria-label="Secciones"><a href="#menu">Menú</a><a href="#visitanos">Visítanos</a></nav>
-  <a class="pill pill-sm js-ig" href="#" target="_blank" rel="noopener">Instagram <svg class="ico" aria-hidden="true"><use href="#i-ne"/></svg></a>
+  <a class="pill pill-sm js-ig" href="https://instagram.com/mambas_shack" target="_blank" rel="noopener">Instagram <svg class="ico" aria-hidden="true"><use href="#i-ne"/></svg></a>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-stage">
       <svg class="swirl swirl-a" viewBox="0 0 600 600" aria-hidden="true"><path d="M515.266 181.33C377.943 51.564 128.537 136.256 50.8123 293.565C-26.9127 450.874 125.728 600 125.728 600"/></svg>
       <svg class="swirl swirl-b" viewBox="0 0 700 700" aria-hidden="true"><path d="M26.8838 528.274C193.934 689.816 480.051 637.218 594.397 451.983C708.742 266.748 543.953 2.22235 543.953 2.22235"/></svg>
-      <figure class="fl fl-a"><img src="img/cheeseburger.webp" alt="Cheese burger de Mambas Shack" width="1200" height="830" fetchpriority="high" decoding="async"></figure>
-      <figure class="fl fl-b"><img src="img/chicken-sandwich.webp" alt="Chicken sandwich de Mambas Shack" width="1200" height="798" decoding="async"></figure>
+      <figure class="fl fl-a"><img src="img/cheeseburger.webp" srcset="img/cheeseburger-480.webp 480w, img/cheeseburger-800.webp 800w, img/cheeseburger.webp 1200w" sizes="(max-width: 899px) 45vw, 29vw" alt="Cheese burger de Mambas Shack" width="1200" height="830" fetchpriority="high" decoding="async"></figure>
+      <figure class="fl fl-b"><img src="img/chicken-sandwich.webp" srcset="img/chicken-sandwich-480.webp 480w, img/chicken-sandwich-800.webp 800w, img/chicken-sandwich.webp 1200w" sizes="(max-width: 899px) 45vw, 29vw" alt="Chicken sandwich de Mambas Shack" width="1200" height="798" decoding="async"></figure>
       <div class="stamps" id="status" role="status" aria-live="polite"></div>
       <div class="wrap hero-center">
         <h1 class="poster" id="hero-title"><span class="sr-only">Mambas Shack: </span><span class="ln">Cheese</span><span class="ln">Burgers</span><span class="ln">&amp; Batidas</span></h1>
@@ -558,7 +581,7 @@ svg { flex-shrink: 0; }
       </div>
       <div class="anat-block" data-anat="chicken">
         <div class="anatomy-head">
-          <h3 class="section-title"><span class="bar-t">Anatomía de un chicken burger</span></h3>
+          <h2 class="section-title"><span class="bar-t">Anatomía de un chicken burger</span></h2>
           <p class="section-sub micro">Repollo · Salsa mamba · Pepinillos · Tenders fritos</p>
         </div>
         <div class="anat">
@@ -604,12 +627,12 @@ svg { flex-shrink: 0; }
       <div>
         <h2 class="micro">Contacto</h2>
         <ul class="contact-list" id="contact-list">
-          <li><a class="js-ig" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg> <span class="ul" id="ig-handle">@mambas_shack</span></a></li>
+          <li><a class="js-ig" href="https://instagram.com/mambas_shack" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg> <span class="ul" id="ig-handle">@mambas_shack</span></a></li>
         </ul>
       </div>
       <div>
         <h2 class="micro">Dónde</h2>
-        <p style="margin:0" id="foot-addr">Ubicación por confirmar</p>
+        <p style="margin:0" id="foot-addr"></p>
       </div>
       <div>
         <h2 class="micro">Cuándo</h2>
@@ -717,11 +740,15 @@ function priceNode(p, prefix = "") {
 }
 
 /* ——— photo slots ——— */
+// photos that also come in 480 and 800 px wide copies (name-480.webp, name-800.webp)
+const SIZED = ["img/cheeseburger.webp", "img/chicken-sandwich.webp"];
+const srcsetFor = url => SIZED.includes(url) ? [480, 800].map(n => url.replace(/\.webp$/, `-${n}.webp ${n}w`)).concat(url + " 1200w").join(", ") : null;
 function fillSlot(slot, url, art, alt, note = CONTENT.photoNote) {
   slot.textContent = "";
   if (url) {
     slot.classList.add("has-photo");
-    slot.append(el("img", { src: url, alt, decoding: "async" }));
+    const set = srcsetFor(url);
+    slot.append(el("img", { src: url, srcset: set, sizes: set ? "(max-width: 899px) 92vw, (max-width: 1199px) 58vw, 640px" : null, alt, loading: "lazy", decoding: "async" }));
     if (note) slot.append(el("figcaption", { class: "micro", text: note }));
     return;
   }
@@ -771,8 +798,8 @@ const SHORT_DAY = { "el domingo": "dom", "el lunes": "lun", "el martes": "mar", 
 function stampFor(l, st) {
   const state = st.open ? (st.soon ? "soon" : "open") : "closed";
   const word = st.open ? (st.soon ? "Cierra pronto" : "Abierto") : "Cerrado";
-  const when = st.open ? `hasta las ${nb(fmtTime(st.close))}`
-    : st.nextOpen ? `abre ${SHORT_DAY[st.nextWhen] || st.nextWhen} ${nb(fmtTime(st.nextOpen).replace(":00", ""))}` : "";
+  const when = st.open ? `hasta las\n${nb(fmtTime(st.close))}`
+    : st.nextOpen ? `abre ${SHORT_DAY[st.nextWhen] || st.nextWhen}\n${nb(fmtTime(st.nextOpen).replace(":00", ""))}` : "";
   const ring = svgEl("svg", { viewBox: "0 0 200 200", "aria-hidden": "true" });
   const text = svgEl("text"), tp = svgEl("textPath", { href: "#ring", textLength: "498", lengthAdjust: "spacing" });
   tp.textContent = `MAMBAS SHACK · ${l.name.toUpperCase()} · `;
@@ -780,8 +807,8 @@ function stampFor(l, st) {
   return el("p", { class: "stamp", "data-state": state, "data-loc": l.name },
     ring,
     el("span", { class: "stamp-word", "aria-hidden": "true", text: word }),
-    el("span", { class: "stamp-detail", "aria-hidden": "true", text: `${nb(l.name)}\n${when}` }),
-    el("span", { class: "sr-only", text: `${l.name}: ${word.toLowerCase()}, ${when.replace(/\u00a0/g, " ")}.` }));
+    el("span", { class: "stamp-detail", "aria-hidden": "true" }, el("span", { class: "stamp-loc", text: nb(l.name) + "\n" }), when),
+    el("span", { class: "sr-only", text: `${l.name}: ${word.toLowerCase()}, ${when.replace(/\s+/g, " ")}.` }));
 }
 function renderStatus() {
   const now = Date.now(), box = $("#status");
@@ -839,7 +866,7 @@ function renderLocations() {
     const body = el("tbody");
     for (const d of [1, 2, 3, 4, 5, 6, 0]) {
       const h = l.hours[d];
-      body.append(el("tr", { "data-day": d, style: `--k:${body.childElementCount}` }, el("th", { scope: "row", text: DAYS[d] }), el("td", { text: h ? `${fmtTime(h.open)} – ${fmtTime(h.close)}` : "Cerrado" })));
+      body.append(el("tr", { "data-day": d, style: `--k:${body.childElementCount}` }, el("th", { scope: "row", text: DAYS[d] }), el("td", { text: h ? `${fmtTime(h.open).replace(":00", "")} – ${fmtTime(h.close).replace(":00", "")}` : "Cerrado" })));
     }
     const q = encodeURIComponent(l.mapsQuery);
     box.append(el("article", { class: "loc", "aria-labelledby": "loc-" + i },
@@ -883,7 +910,7 @@ function renderMenu() {
   // the last word stays on the same line as the logo
   const dw = S.desc.trim().split(" "), dlast = dw.pop();
   const sdesc = el("p", { class: "dish-desc syrup-desc" }, dw.join(" ") + " ",
-    el("span", { style: "white-space:nowrap" }, dlast + " ", S.syrup ? el("img", { class: "syrup-logo", src: S.syrup.logo, alt: S.syrup.alt, width: "480", height: "412", decoding: "async" }) : null));
+    el("span", { style: "white-space:nowrap" }, dlast + " ", S.syrup ? el("img", { class: "syrup-logo", src: S.syrup.logo, alt: S.syrup.alt, width: "160", height: "137", decoding: "async" }) : null));
   const W = S.weekly;
   const wk = W ? el("div", { class: "weekly" },
     el("p", { class: "micro weekly-collab" }, W.collab + " ", el("img", { class: "weekly-logo", src: W.logo, alt: W.partner, width: "397", height: "119", decoding: "async" })),
@@ -899,7 +926,7 @@ function renderMenu() {
   // también en el menú
   const grid = $("#also"); grid.textContent = "";
   CONTENT.also.forEach((g, k) => grid.append(el("div", { class: "grp", style: `--k:${k}` },
-    el("h4", {}, el("span", { text: g.name })), g.desc ? el("p", { class: "micro grp-desc", text: g.desc }) : null,
+    el("h3", {}, el("span", { text: g.name })), g.desc ? el("p", { class: "micro grp-desc", text: g.desc }) : null,
     el("ul", {}, g.items.map(([n, pr, d]) => el("li", {}, el("span", {}, n, d ? el("span", { class: "micro it-desc", text: d }) : null), el("span", { class: "dots", "aria-hidden": "true" }), el("span", { class: "pr", text: "$" + pr.toFixed(2) })))))));
 }
 
@@ -998,6 +1025,7 @@ function drawArrows(block, a) {
 }
 
 function renderJsonLd() {
+  const canon = document.querySelector('link[rel="canonical"]'), site = canon ? canon.href : null;
   const order = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   const offer = p => ({ "@type": "Offer", price: p.toFixed(2), priceCurrency: "USD" });
   const menu = { "@type": "Menu", inLanguage: "es", hasMenuSection: [
@@ -1012,7 +1040,9 @@ function renderJsonLd() {
     return {
       "@type": "Restaurant", "@id": "#local-" + i, name: `${CONTENT.name} (${l.name})`, description: CONTENT.intro,
       servesCuisine: ["Hamburguesas", "Cheeseburgers", "Batidas"], priceRange: "$", paymentAccepted: "ATH Móvil",
-      telephone: l.tel, sameAs: ["https://instagram.com/" + CONTENT.instagram], address,
+      telephone: l.tel, ...(site ? { url: site, image: new URL("og-image.jpg", site).href } : {}),
+      hasMap: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(l.mapsQuery),
+      sameAs: ["https://instagram.com/" + CONTENT.instagram], address,
       openingHoursSpecification: Object.entries(l.hours).filter(([, h]) => h).map(([d, h]) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: order[d], opens: h.open, closes: h.close })),
       hasMenu: menu
     };
@@ -1045,6 +1075,7 @@ function setupCall() {
       if (opening) { menu.hidden = false; btn.setAttribute("aria-expanded", "true"); const f = $("a", menu); if (f) f.focus(); }
     });
     menu.addEventListener("keydown", e => { if (e.key === "Escape") { closeAll(); btn.focus(); } });
+    menu.addEventListener("focusout", e => { const to = e.relatedTarget; if (to && !menu.contains(to) && to !== btn) { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
   });
   document.addEventListener("click", e => { if (!e.target.closest(".call-menu")) closeAll(); });
 }
