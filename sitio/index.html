@@ -587,7 +587,7 @@ main:focus { outline: none; }
           <p class="section-sub micro">Queso americano · Cebolla · Pepinillo · Salsa de la casa</p>
         </div>
         <div class="anat">
-          <div class="anat-photo"><figure class="slot has-photo"><img src="img/cheeseburger.webp" srcset="img/cheeseburger-480.webp 480w, img/cheeseburger-800.webp 800w, img/cheeseburger.webp 1200w" sizes="(max-width: 899px) 92vw, (max-width: 1199px) 58vw, 640px" alt="Las capas de un cheeseburger" loading="lazy" decoding="async"></figure></div>
+          <div class="anat-photo"><figure class="slot has-photo"><img src="img/cheeseburger.webp" srcset="img/cheeseburger-480.webp 480w, img/cheeseburger-800.webp 800w, img/cheeseburger.webp 1200w" sizes="(max-width: 899px) 92vw, (max-width: 1199px) 58vw, 640px" alt="Las capas de un cheeseburger" width="1200" height="830" loading="lazy" decoding="async"></figure></div>
           <svg class="anat-arrows" aria-hidden="true"></svg>
         <div class="anat-label" data-side="right" data-row="top" data-i="0" style="--d:0s;--x:81.4%;--y:10%;order:2;grid-column:span 2"><span class="micro">Pan</span><p>Suavecito y dorado.</p></div><div class="anat-label" data-side="right" data-row="top" data-i="1" style="--d:0.14s;--x:81.4%;--y:38%;order:1;grid-column:span 2"><span class="micro">Salsa y pepinillo</span><p>La salsa de la casa, sobre el pepinillo.</p></div><div class="anat-label" data-side="right" data-row="bottom" data-i="2" style="--d:0.28s;--x:81.4%;--y:68%;order:101;grid-column:span 3"><span class="micro">Queso americano</span><p>Derretido sobre la carne.</p></div><div class="anat-label" data-side="left" data-row="top" data-i="3" style="--d:0.42000000000000004s;--x:18.6%;--y:28%;order:0;grid-column:span 2"><span class="micro">Cebolla</span><p>Encima de la carne.</p></div><div class="anat-label" data-side="left" data-row="bottom" data-i="4" style="--d:0.56s;--x:18.6%;--y:60%;order:100;grid-column:span 3"><span class="micro">Carne</span><p>Sencillo, doble o triple: tú decides.</p></div></div>
         <p class="micro anat-note" hidden=""></p>
@@ -598,7 +598,7 @@ main:focus { outline: none; }
           <p class="section-sub micro">Repollo · Salsa mamba · Pepinillos · Tenders fritos</p>
         </div>
         <div class="anat">
-          <div class="anat-photo"><figure class="slot has-photo"><img src="img/chicken-sandwich.webp" srcset="img/chicken-sandwich-480.webp 480w, img/chicken-sandwich-800.webp 800w, img/chicken-sandwich.webp 1200w" sizes="(max-width: 899px) 92vw, (max-width: 1199px) 58vw, 640px" alt="Las capas de un chicken burger de Mambas Shack" loading="lazy" decoding="async"></figure></div>
+          <div class="anat-photo"><figure class="slot has-photo"><img src="img/chicken-sandwich.webp" srcset="img/chicken-sandwich-480.webp 480w, img/chicken-sandwich-800.webp 800w, img/chicken-sandwich.webp 1200w" sizes="(max-width: 899px) 92vw, (max-width: 1199px) 58vw, 640px" alt="Las capas de un chicken burger de Mambas Shack" width="1200" height="798" loading="lazy" decoding="async"></figure></div>
           <svg class="anat-arrows" aria-hidden="true"></svg>
         <div class="anat-label" data-side="right" data-row="top" data-i="0" style="--d:0s;--x:81.4%;--y:12%;order:1;grid-column:span 3"><span class="micro">Pan</span><p>Suavecito y dorado.</p></div><div class="anat-label" data-side="left" data-row="top" data-i="1" style="--d:0.14s;--x:18.6%;--y:30%;order:0;grid-column:span 3"><span class="micro">Repollo y salsa mamba</span><p>Fresco, cremoso y encima de todo.</p></div><div class="anat-label" data-side="right" data-row="bottom" data-i="2" style="--d:0.28s;--x:81.4%;--y:62%;order:101;grid-column:span 3"><span class="micro">Tenders fritos</span><p>Pollo frito, bien crujiente.</p></div><div class="anat-label" data-side="left" data-row="bottom" data-i="3" style="--d:0.42000000000000004s;--x:18.6%;--y:74%;order:100;grid-column:span 3"><span class="micro">Queso cheddar</span><p>Derretido en sus tenders.</p></div></div>
         <p class="micro anat-note" hidden=""></p>
@@ -754,14 +754,15 @@ function priceNode(p, prefix = "") {
 
 /* ——— photo slots ——— */
 // photos that also come in 480 and 800 px wide copies (name-480.webp, name-800.webp)
-const SIZED = ["img/cheeseburger.webp", "img/chicken-sandwich.webp"];
-const srcsetFor = url => SIZED.includes(url) ? [480, 800].map(n => url.replace(/\.webp$/, `-${n}.webp ${n}w`)).concat(url + " 1200w").join(", ") : null;
+// [width, height] of the full-size file, so the photo holds its shape before it loads
+const SIZED = { "img/cheeseburger.webp": [1200, 830], "img/chicken-sandwich.webp": [1200, 798] };
+const srcsetFor = url => SIZED[url] ? [480, 800].map(n => url.replace(/\.webp$/, `-${n}.webp ${n}w`)).concat(url + " 1200w").join(", ") : null;
 function fillSlot(slot, url, art, alt, note = CONTENT.photoNote) {
   slot.textContent = "";
   if (url) {
     slot.classList.add("has-photo");
     const set = srcsetFor(url);
-    slot.append(el("img", { src: url, srcset: set, sizes: set ? "(max-width: 899px) 92vw, (max-width: 1199px) 58vw, 640px" : null, alt, loading: "lazy", decoding: "async" }));
+    slot.append(el("img", { src: url, srcset: set, sizes: set ? "(max-width: 899px) 92vw, (max-width: 1199px) 58vw, 640px" : null, alt, width: SIZED[url] ? SIZED[url][0] : null, height: SIZED[url] ? SIZED[url][1] : null, loading: "lazy", decoding: "async" }));
     if (note) slot.append(el("figcaption", { class: "micro", text: note }));
     return;
   }
@@ -981,7 +982,10 @@ function renderAnatomy(block, a) {
     l.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hotLabel(block, l, i, false); });
     l.addEventListener("click", () => { hotLabel(block, l, i, true); clearTimeout(l._t); l._t = setTimeout(() => hotLabel(block, l, i, false), 1400); });
   });
-  if ("ResizeObserver" in window) new ResizeObserver(draw).observe(fig);
+  // re-measure when the photo arrives or changes size, not only when the whole figure does
+  const img = $(".anat-photo img", block);
+  if (img && !img.complete) img.addEventListener("load", draw, { once: true });
+  if ("ResizeObserver" in window) { const ro = new ResizeObserver(draw); ro.observe(fig); ro.observe($(".anat-photo", block)); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
   // draw-in, armed only when the figure starts below the fold and motion is allowed
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window && fig.getBoundingClientRect().top > innerHeight) {
@@ -1005,13 +1009,17 @@ function drawArrows(block, a) {
   const fig = $(".anat", block), svg = $(".anat-arrows", block), photo = $(".anat-photo", block);
   const desk = matchMedia("(min-width: 900px)").matches;
   $$(".anat-label", fig).forEach(l => { if (desk) { l.style.left = l.style.getPropertyValue("--x"); l.style.top = l.style.getPropertyValue("--y"); } else { l.style.left = ""; l.style.top = ""; } });
-  const F = fig.getBoundingClientRect(), P = photo.getBoundingClientRect();
+  // layout boxes relative to the figure: they ignore the fade-in offsets (translate/scale), so arrows land where things end up
+  const box = n => { let x = n.offsetLeft, y = n.offsetTop; const t = getComputedStyle(n).transform;
+    if (t && t !== "none") { const m = new DOMMatrix(t); x += m.e; y += m.f; }
+    return { left: x, top: y, right: x + n.offsetWidth, bottom: y + n.offsetHeight, width: n.offsetWidth, height: n.offsetHeight }; };
+  const F = { left: 0, top: 0, width: fig.offsetWidth, height: fig.offsetHeight }, P = box(photo);
   if (!F.width) return;
   svg.setAttribute("viewBox", `0 0 ${F.width} ${F.height}`);
   svg.textContent = "";
   const layers = { under: svgEl("g"), over: svgEl("g") };
   a.labels.forEach((c, i) => {
-    const L = $(`.anat-label[data-i="${i}"]`, fig).getBoundingClientRect();
+    const L = box($(`.anat-label[data-i="${i}"]`, fig));
     const tx = P.left - F.left + P.width * c.tip[0] / 100, ty = P.top - F.top + P.height * c.tip[1] / 100;
     let sx, sy;
     if (desk) { sx = c.side === "left" ? L.right - F.left + 10 : L.left - F.left - 10; sy = L.top - F.top + 9; }

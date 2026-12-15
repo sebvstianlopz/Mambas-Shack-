@@ -741,14 +741,15 @@ function priceNode(p, prefix = "") {
 
 /* ——— photo slots ——— */
 // photos that also come in 480 and 800 px wide copies (name-480.webp, name-800.webp)
-const SIZED = ["img/cheeseburger.webp", "img/chicken-sandwich.webp"];
-const srcsetFor = url => SIZED.includes(url) ? [480, 800].map(n => url.replace(/\.webp$/, `-${n}.webp ${n}w`)).concat(url + " 1200w").join(", ") : null;
+// [width, height] of the full-size file, so the photo holds its shape before it loads
+const SIZED = { "img/cheeseburger.webp": [1200, 830], "img/chicken-sandwich.webp": [1200, 798] };
+const srcsetFor = url => SIZED[url] ? [480, 800].map(n => url.replace(/\.webp$/, `-${n}.webp ${n}w`)).concat(url + " 1200w").join(", ") : null;
 function fillSlot(slot, url, art, alt, note = CONTENT.photoNote) {
   slot.textContent = "";
   if (url) {
     slot.classList.add("has-photo");
     const set = srcsetFor(url);
-    slot.append(el("img", { src: url, srcset: set, sizes: set ? "(max-width: 899px) 92vw, (max-width: 1199px) 58vw, 640px" : null, alt, loading: "lazy", decoding: "async" }));
+    slot.append(el("img", { src: url, srcset: set, sizes: set ? "(max-width: 899px) 92vw, (max-width: 1199px) 58vw, 640px" : null, alt, width: SIZED[url] ? SIZED[url][0] : null, height: SIZED[url] ? SIZED[url][1] : null, loading: "lazy", decoding: "async" }));
     if (note) slot.append(el("figcaption", { class: "micro", text: note }));
     return;
   }
@@ -968,7 +969,10 @@ function renderAnatomy(block, a) {
     l.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hotLabel(block, l, i, false); });
     l.addEventListener("click", () => { hotLabel(block, l, i, true); clearTimeout(l._t); l._t = setTimeout(() => hotLabel(block, l, i, false), 1400); });
   });
-  if ("ResizeObserver" in window) new ResizeObserver(draw).observe(fig);
+  // re-measure when the photo arrives or changes size, not only when the whole figure does
+  const img = $(".anat-photo img", block);
+  if (img && !img.complete) img.addEventListener("load", draw, { once: true });
+  if ("ResizeObserver" in window) { const ro = new ResizeObserver(draw); ro.observe(fig); ro.observe($(".anat-photo", block)); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
   // draw-in, armed only when the figure starts below the fold and motion is allowed
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window && fig.getBoundingClientRect().top > innerHeight) {
@@ -992,13 +996,17 @@ function drawArrows(block, a) {
   const fig = $(".anat", block), svg = $(".anat-arrows", block), photo = $(".anat-photo", block);
   const desk = matchMedia("(min-width: 900px)").matches;
   $$(".anat-label", fig).forEach(l => { if (desk) { l.style.left = l.style.getPropertyValue("--x"); l.style.top = l.style.getPropertyValue("--y"); } else { l.style.left = ""; l.style.top = ""; } });
-  const F = fig.getBoundingClientRect(), P = photo.getBoundingClientRect();
+  // layout boxes relative to the figure: they ignore the fade-in offsets (translate/scale), so arrows land where things end up
+  const box = n => { let x = n.offsetLeft, y = n.offsetTop; const t = getComputedStyle(n).transform;
+    if (t && t !== "none") { const m = new DOMMatrix(t); x += m.e; y += m.f; }
+    return { left: x, top: y, right: x + n.offsetWidth, bottom: y + n.offsetHeight, width: n.offsetWidth, height: n.offsetHeight }; };
+  const F = { left: 0, top: 0, width: fig.offsetWidth, height: fig.offsetHeight }, P = box(photo);
   if (!F.width) return;
   svg.setAttribute("viewBox", `0 0 ${F.width} ${F.height}`);
   svg.textContent = "";
   const layers = { under: svgEl("g"), over: svgEl("g") };
   a.labels.forEach((c, i) => {
-    const L = $(`.anat-label[data-i="${i}"]`, fig).getBoundingClientRect();
+    const L = box($(`.anat-label[data-i="${i}"]`, fig));
     const tx = P.left - F.left + P.width * c.tip[0] / 100, ty = P.top - F.top + P.height * c.tip[1] / 100;
     let sx, sy;
     if (desk) { sx = c.side === "left" ? L.right - F.left + 10 : L.left - F.left - 10; sy = L.top - F.top + 9; }
