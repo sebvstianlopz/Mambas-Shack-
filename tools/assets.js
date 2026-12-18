@@ -60,6 +60,8 @@ function serve() {
     '  Referrer-Policy: strict-origin-when-cross-origin',
     '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()',
     '  Strict-Transport-Security: max-age=31536000',
+    // a build without a domain is only a preview (e.g. on pages.dev): keep it out of search results
+    ...(/<link rel="canonical"/.test(out) ? [] : ['  X-Robots-Tag: noindex']),
     '',
     '/fonts/*',
     '  Cache-Control: public, max-age=31536000, immutable',
